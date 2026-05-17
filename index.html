@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hub de Utilidades Pro</title>
+    <title>Hub Pro - Creadores y Desarrolladores</title>
     <style>
-        /* VARIABLES DE COLOR - TEMA AURORA */
+        /* TEMA AURORA / CYBER-TECH */
         :root {
             --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
             --card-bg: rgba(255, 255, 255, 0.45);
@@ -34,53 +34,49 @@
             --donate-border: #fbbf24;
         }
 
-        /* RESET Y ESTILOS GLOBALES */
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: var(--bg-gradient); background-size: 200% 200%; animation: gradientBG 12s ease infinite; color: var(--text-main); min-height: 100vh; transition: color 0.4s ease, background 0.4s ease; }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
-        /* HEADER */
         header { padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 100; }
-        header h2 { font-size: 1.8rem; letter-spacing: 1px; color: var(--highlight); }
+        header h2 { font-size: 1.8rem; letter-spacing: 1px; color: var(--highlight); text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         #theme-toggle { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); padding: 0.6rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: bold; transition: all 0.3s ease; }
+        #theme-toggle:hover { transform: scale(1.05); }
+
+        main { max-width: 1300px; margin: 3rem auto; padding: 0 2rem; }
         
-        main { max-width: 1300px; margin: 2rem auto; padding: 0 2rem; }
-        
-        /* CATEGORÍAS Y TARJETAS (GLASSMORPHISM) */
         .category-section { margin-bottom: 4rem; }
-        .category-title { font-size: 1.6rem; color: var(--text-main); border-bottom: 2px solid var(--highlight); padding-bottom: 0.5rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 800;}
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .category-title { font-size: 1.6rem; color: var(--text-main); border-bottom: 2px solid var(--highlight); padding-bottom: 0.5rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
 
-        .glass-card { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; transition: transform 0.3s; }
+        .glass-card { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 24px; padding: 2rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s; }
         .glass-card:hover { transform: translateY(-5px); border-color: var(--highlight); }
-        .glass-card h3 { font-size: 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
-        .glass-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; flex-grow: 1; }
+        .glass-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .glass-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5; flex-grow: 1; }
 
-        /* INPUTS Y BOTONES */
-        input, select, textarea { width: 100%; padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 12px; border: 1px solid var(--card-border); background: var(--result-bg); color: var(--text-main); outline: none; transition: border-color 0.3s; }
+        input, select, textarea { width: 100%; padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 12px; border: 1px solid var(--card-border); background: var(--result-bg); color: var(--text-main); outline: none; font-size: 1rem; transition: border-color 0.3s; resize: vertical; }
         .input-group { display: flex; gap: 10px; margin-bottom: 1rem; }
         .input-group input { margin-bottom: 0; }
         input:focus, select:focus, textarea:focus { border-color: var(--highlight); }
 
-        button.action-btn { width: 100%; background: var(--accent-btn); color: var(--btn-text); border: none; padding: 1rem; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: auto; transition: transform 0.2s, filter 0.2s; }
-        button.action-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
-        .result-box { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--highlight); display: none; font-weight: 500; word-break: break-word; }
+        button.action-btn { width: 100%; background: var(--accent-btn); color: var(--btn-text); border: none; padding: 1rem; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: transform 0.2s, filter 0.2s; }
+        button.action-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
 
-        /* SECCIÓN DE APOYO / DONACIÓN */
-        .donate-card { background: var(--donate-bg); border: 2px solid var(--donate-border); text-align: center; padding: 2rem; margin-bottom: 3rem; border-radius: 20px; }
+        .result-box { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--highlight); display: none; font-weight: 500; word-break: break-word; animation: fadeIn 0.4s ease; font-size: 0.95rem; }
+
+        .donate-card { background: var(--donate-bg); border: 2px solid var(--donate-border); text-align: center; padding: 2rem; margin-bottom: 4rem; border-radius: 24px; }
         .btn-donate { display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 1rem 2rem; border-radius: 30px; font-weight: bold; font-size: 1.2rem; margin-top: 1rem; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); transition: transform 0.2s; }
         .btn-donate:hover { transform: scale(1.05); }
 
-        /* ESTILOS DEL MODAL (VENTANA EMERGENTE) */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
-        .modal-content { max-width: 500px; width: 100%; position: relative; animation: slideUp 0.3s ease-out; }
-        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); transition: color 0.2s; }
+        /* ESTILOS DEL MODAL (CORREGIDO) */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-content { max-width: 500px; width: 100%; position: relative; animation: slideUp 0.3s ease-out; background: var(--card-bg); border: 1px solid var(--card-border); padding: 2rem; border-radius: 24px; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-main); font-weight: bold; }
         .close-btn:hover { color: #ef4444; }
-        .payment-options { display: flex; flex-direction: column; gap: 1rem; }
-        .pay-card { background: var(--result-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.2rem; text-align: left; }
-        .pay-card h4 { margin-bottom: 0.5rem; font-size: 1.2rem; }
-        .pay-card p { margin-bottom: 0.3rem; font-size: 1rem; color: var(--text-main); }
+        .payment-options { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+        .pay-card { background: var(--result-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1.5rem; text-align: left; }
         
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @media (max-width: 768px) { header { flex-direction: column; gap: 1rem; } main { padding: 0 1rem; } }
     </style>
@@ -88,182 +84,153 @@
 <body>
 
     <header>
-        <h2>⚡ Hub de Utilidades Pro</h2>
+        <h2>⚡ Hub Pro</h2>
         <button id="theme-toggle">🌙 Interfaz Oscura</button>
     </header>
 
     <main>
-        <!-- SECCIÓN DE MONETIZACIÓN -->
+        <!-- SECCIÓN DE APOYO -->
         <div class="donate-card">
             <h3 style="color: var(--donate-border); font-size: 1.8rem; margin-bottom: 1rem;">☕ Apoya este proyecto</h3>
-            <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Tratando de financiar mis estudios técnicos. Mantener estas herramientas gratuitas y en constante mejora toma tiempo y esfuerzo. Si te han sido útiles para crear, estudiar o trabajar, ¡considera invitarme un café!</p>
-            <button onclick="abrirModalDonacion()" class="btn-donate">💛 Apoyar el Proyecto</button>
+            <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Tratando de financiar mis estudios técnicos. Mantener estas herramientas gratuitas y en constante mejora toma tiempo y esfuerzo. Si te han sido útiles para crear o trabajar, ¡considera invitarme un café!</p>
+            <button type="button" onclick="abrirModalDonacion()" class="btn-donate">💛 Apoyar el Proyecto</button>
         </div>
 
-        <!-- CATEGORÍA: EMPRENDIMIENTO Y FINANZAS -->
+        <!-- HARDWARE Y SISTEMAS -->
         <section class="category-section">
-            <h2 class="category-title">💼 Emprendimiento y Finanzas</h2>
+            <h2 class="category-title">💻 Hardware y Sistemas</h2>
             <div class="grid-container">
+                <!-- 1. Dual Boot -->
                 <article class="glass-card">
-                    <h3>📈 Calculadora de Margen</h3>
-                    <p>Calcula a qué precio debes vender tu producto para obtener la ganancia deseada.</p>
-                    <div class="input-group">
-                        <input type="number" id="costo-prod" placeholder="Costo base ($)">
-                        <input type="number" id="margen-obj" placeholder="Margen (%)">
-                    </div>
-                    <button class="action-btn" onclick="calcularMargen()">Calcular Precio</button>
-                    <div id="res-margen" class="result-box"></div>
+                    <h3>🐧 Asistente Dual-Boot</h3>
+                    <p>Guía de seguridad antes de reducir particiones en Windows 11 para instalar distribuciones como Ubuntu o Xubuntu.</p>
+                    <input type="number" id="gb-linux" placeholder="Ej: 300 (GB a asignar a Linux)">
+                    <button class="action-btn" onclick="generarDualBoot()">Generar Checklist</button>
+                    <div id="res-dualboot" class="result-box"></div>
                 </article>
 
+                <!-- 2. Argumentos JVM -->
                 <article class="glass-card">
-                    <h3>🍕 Dividir Cuenta</h3>
-                    <p>Factura de restaurante, propina y división exacta por persona.</p>
-                    <input type="number" id="cuenta-total" placeholder="Total factura ($)">
-                    <div class="input-group">
-                        <input type="number" id="cuenta-propina" placeholder="Propina (%)" value="10">
-                        <input type="number" id="cuenta-personas" placeholder="Nº Personas" value="2">
-                    </div>
-                    <button class="action-btn" onclick="dividirCuenta()">Dividir</button>
-                    <div id="resultado-cuenta" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>🔲 Generador QR</h3>
-                    <p>Convierte el menú de tu negocio o enlaces en un código QR escaneable.</p>
-                    <input type="text" id="qr-input" placeholder="Ingresa el enlace web...">
-                    <button class="action-btn" onclick="generarQR()">Crear QR</button>
-                    <div id="resultado-qr" class="result-box" style="text-align: center;"></div>
+                    <h3>🎮 Argumentos JVM / Fabric</h3>
+                    <p>Evita que juegos como Project Zomboid, Minecraft o ORDER 13 congelen tu equipo. Ideal para laptops de 8GB RAM.</p>
+                    <input type="number" id="ram-total" placeholder="RAM total de tu PC en GB (Ej: 8)">
+                    <button class="action-btn" onclick="generarJVM()">Generar Código Launch</button>
+                    <div id="res-jvm" class="result-box" style="font-family: monospace;"></div>
                 </article>
             </div>
         </section>
 
-        <!-- CATEGORÍA: CREADORES DE CONTENIDO -->
+        <!-- HERRAMIENTAS PARA CREADORES -->
         <section class="category-section">
-            <h2 class="category-title">📱 Creadores y Gaming</h2>
+            <h2 class="category-title">🎥 Creadores y Analíticas</h2>
             <div class="grid-container">
+                <!-- 3. Ticket Soporte Anomalías -->
                 <article class="glass-card">
-                    <h3>🎬 Guion Rápido</h3>
-                    <p>Ingresa el tema de tu video y obtén una estructura comprobada para retener audiencia.</p>
-                    <input type="text" id="tema-video" placeholder="Ej: Hacks para la universidad">
-                    <button class="action-btn" onclick="generarGuion()">Estructurar Guion</button>
-                    <div id="res-guion" class="result-box"></div>
+                    <h3>📉 Auditor de Visibilidad (Tickets)</h3>
+                    <p>Genera un reporte técnico si tus vistas cayeron abruptamente (ej. de 1.2M a 350k) para escalar el problema al soporte de TikTok o YouTube.</p>
+                    <div class="input-group">
+                        <input type="number" id="vistas-antes" placeholder="Vistas originales">
+                        <input type="number" id="vistas-ahora" placeholder="Vistas actuales (caída)">
+                    </div>
+                    <button class="action-btn" onclick="generarTicket()">Redactar Ticket Oficial</button>
+                    <div id="res-ticket" class="result-box" style="white-space: pre-line;"></div>
                 </article>
 
+                <!-- 4. ROI Promoción -->
                 <article class="glass-card">
-                    <h3>🌍 Coordinador Horario</h3>
-                    <p>Mira a qué hora equivale tu hora local para reuniones o partidas en otros países.</p>
-                    <input type="time" id="hora-local">
-                    <button class="action-btn" onclick="calcularZonas()">Ver Horarios</button>
-                    <div id="res-zonas" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>🎮 Nombres de Usuario</h3>
-                    <p>Genera un gamertag aleatorio y único si estás buscando empezar un proyecto nuevo.</p>
-                    <button class="action-btn" onclick="generarGamertag()">Generar Nickname</button>
-                    <div id="res-gamertag" class="result-box" style="text-align: center; font-size: 1.2rem; font-weight: bold;"></div>
+                    <h3>💰 Analítica de Promoción</h3>
+                    <p>Calcula el Costo por Mil Impresiones (CPM) y si realmente vale la pena pagar para promocionar ese video.</p>
+                    <div class="input-group">
+                        <input type="number" id="inversion" placeholder="Dinero invertido ($)">
+                        <input type="number" id="vistas-ganadas" placeholder="Vistas obtenidas">
+                    </div>
+                    <button class="action-btn" onclick="calcularPromo()">Calcular Rendimiento</button>
+                    <div id="res-promo" class="result-box"></div>
                 </article>
             </div>
         </section>
 
-        <!-- CATEGORÍA: ESTUDIO Y PRODUCTIVIDAD -->
+        <!-- EMPRENDIMIENTO Y WEB -->
         <section class="category-section">
-            <h2 class="category-title">📚 Estudio y Productividad</h2>
+            <h2 class="category-title">🚀 Proyectos Físicos y Web</h2>
             <div class="grid-container">
+                <!-- 5. Costos Gastronómicos -->
                 <article class="glass-card">
-                    <h3>📑 Citas APA</h3>
-                    <p>Crea referencias de páginas web rápidas para copiar y pegar en trabajos.</p>
-                    <input type="text" id="apa-autor" placeholder="Autor (Apellido, Nombre)">
+                    <h3>🧁 Calculadora de Costos (Empaque)</h3>
+                    <p>Calcula márgenes precisos para proyectos gastronómicos donde el envase suma valor (ej. empaques comestibles).</p>
                     <div class="input-group">
-                        <input type="number" id="apa-ano" placeholder="Año">
-                        <input type="text" id="apa-titulo" placeholder="Título">
+                        <input type="number" id="costo-ingredientes" placeholder="Costo insumos ($)">
+                        <input type="number" id="costo-empaque" placeholder="Costo vaso/empaque ($)">
                     </div>
-                    <button class="action-btn" onclick="generarAPA()">Generar Cita</button>
-                    <div id="res-apa" class="result-box"></div>
+                    <input type="number" id="margen-proyecto" placeholder="Margen de ganancia (%)" value="40">
+                    <button class="action-btn" onclick="calcularProyectoFisico()">Calcular Precio</button>
+                    <div id="res-costos" class="result-box"></div>
                 </article>
 
+                <!-- 6. Landing Page Generator -->
                 <article class="glass-card">
-                    <h3>🧹 Limpiador de Formato</h3>
-                    <p>Pega texto de un PDF lleno de saltos raros y obtén un párrafo limpio de texto plano.</p>
-                    <textarea id="texto-sucio" rows="2" placeholder="Pega el texto sucio aquí..."></textarea>
-                    <button class="action-btn" onclick="limpiarTexto()">Limpiar Texto</button>
-                    <div id="res-limpio" class="result-box"></div>
+                    <h3>🌐 Generador Landing Pages</h3>
+                    <p>Crea el código HTML base para tu proyecto, listo para ser alojado gratuitamente en un repositorio de GitHub Pages.</p>
+                    <input type="text" id="nombre-proyecto" placeholder="Nombre (Ej: Cookie Cup)">
+                    <button class="action-btn" onclick="generarLanding()">Generar Código HTML</button>
+                    <div id="res-landing" class="result-box">
+                        <textarea id="codigo-html" rows="4" readonly></textarea>
+                    </div>
                 </article>
+            </div>
+        </section>
 
+        <!-- ADMINISTRATIVAS / LEGALES LOCALES -->
+        <section class="category-section">
+            <h2 class="category-title">📄 Trámites y Administración</h2>
+            <div class="grid-container">
+                <!-- 7. Derecho de Petición -->
                 <article class="glass-card">
-                    <h3>✉️ Traductor Corporativo</h3>
-                    <p>Transforma un mensaje frustrado en un correo diplomático y profesional.</p>
-                    <select id="tipo-correo">
-                        <option value="1">"Este trabajo no me toca a mí"</option>
-                        <option value="2">"Ya te envié esto antes"</option>
-                        <option value="3">"No tengo idea de cómo hacer esto"</option>
+                    <h3>⚖️ Generador de Peticiones</h3>
+                    <p>Plantilla legal colombiana para solicitar aclaraciones institucionales o actualizaciones de puntajes.</p>
+                    <div class="input-group">
+                        <input type="text" id="nombre-peticionario" placeholder="Tu Nombre">
+                        <input type="text" id="ciudad" placeholder="Ciudad (Ej: Cali)" value="Cali">
+                    </div>
+                    <select id="entidad">
+                        <option value="SENA (Servicio Nacional de Aprendizaje)">SENA</option>
+                        <option value="Sisbén - DNP">Oficina del Sisbén</option>
+                        <option value="Universidad del Valle">Univalle</option>
+                        <option value="Soporte Alkosto">Tiendas Alkosto</option>
                     </select>
-                    <button class="action-btn" onclick="traducirCorreo()">Traducir</button>
-                    <div id="res-correo" class="result-box"></div>
+                    <button class="action-btn" onclick="generarPeticion()">Generar Formato Formato</button>
+                    <div id="res-peticion" class="result-box" style="white-space: pre-line; font-size: 0.85rem;"></div>
                 </article>
             </div>
         </section>
-
-        <!-- CATEGORÍA: HERRAMIENTAS TÉCNICAS Y COTIDIANAS -->
-        <section class="category-section">
-            <h2 class="category-title">🛠️ Cotidianas y Técnicas</h2>
-            <div class="grid-container">
-                <article class="glass-card">
-                    <h3>💽 Almacenamiento Real</h3>
-                    <p>Descubre cuánto espacio útil tendrá realmente ese disco duro de X GB.</p>
-                    <input type="number" id="gb-caja" placeholder="GB anunciados (Ej: 1000)">
-                    <button class="action-btn" onclick="calcularEspacio()">Calcular Capacidad Real</button>
-                    <div id="res-espacio" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>💤 Ciclos de Sueño</h3>
-                    <p>Si te acuestas ahora, a qué hora debes despertar para no sentir cansancio.</p>
-                    <button class="action-btn" onclick="calcularSueno()">Calcular Alarmas</button>
-                    <div id="res-sueno" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>🍳 Conversor de Horno</h3>
-                    <p>Adapta las recetas rápidamente de grados Fahrenheit a Celsius.</p>
-                    <input type="number" id="grados-f" placeholder="Temperatura en °F">
-                    <button class="action-btn" onclick="convertirCocina()">Convertir a °C</button>
-                    <div id="res-cocina" class="result-box"></div>
-                </article>
-            </div>
-        </section>
-
-        <!-- VENTANA EMERGENTE (MODAL) PARA DONACIONES -->
-        <div id="modal-donacion" class="modal-overlay">
-            <div class="glass-card modal-content">
-                <span class="close-btn" onclick="cerrarModalDonacion()">✖</span>
-                <h3 style="color: var(--donate-border); font-size: 1.6rem; margin-bottom: 1rem; justify-content: center;">💛 Medios de Apoyo</h3>
-                <p style="text-align: center; margin-bottom: 1.5rem;">¡Gracias por valorar el proyecto! Puedes apoyarme a través de estos medios:</p>
-                
-                <div class="payment-options">
-                    <!-- Nequi -->
-                    <div class="pay-card">
-                        <h4 style="color: #da0081;">🟣 Nequi / Daviplata</h4>
-                        <p><strong>Número:</strong> 300 000 0000</p>
-                        <p style="font-size: 0.9rem; margin-top: 5px;">(A nombre de: Escribe tu Nombre)</p>
-                    </div>
-
-                    <!-- Bancolombia / Otros Bancos -->
-                    <div class="pay-card">
-                        <h4 style="color: #059669;">🏦 Transferencia Bancaria</h4>
-                        <p><strong>Banco:</strong> Bancolombia</p>
-                        <p><strong>Cuenta:</strong> Ahorros 123-456789-00</p>
-                        <p><strong>Titular:</strong> Tu Nombre Completo</p>
-                    </div>
-                </div>
-                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">*Puedes tomarle pantallazo a esta información para hacer la transferencia.*</p>
-            </div>
-        </div>
-
     </main>
 
+    <!-- EL MODAL DE DONACIÓN COMPLETAMENTE AISLADO AL FINAL DEL BODY -->
+    <div id="modal-donacion" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModalDonacion()">✖</span>
+            <h3 style="color: var(--donate-border); font-size: 1.6rem; margin-bottom: 1rem; text-align: center;">💛 Medios de Apoyo</h3>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-main);">¡Gracias por valorar estas herramientas especializadas!</p>
+            
+            <div class="payment-options">
+                <div class="pay-card">
+                    <h4 style="color: #da0081;">🟣 Nequi / Daviplata</h4>
+                    <p><strong>Número:</strong> 300 000 0000</p>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">(A nombre de: Tu Nombre)</p>
+                </div>
+                <div class="pay-card">
+                    <h4 style="color: #059669;">🏦 Transferencia Bancaria</h4>
+                    <p><strong>Banco:</strong> Bancolombia / Davivienda</p>
+                    <p><strong>Cuenta:</strong> Ahorros 123-456789-00</p>
+                    <p><strong>Titular:</strong> Tu Nombre Completo</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">*Puedes tomarle pantallazo para realizar la transferencia luego.*</p>
+        </div>
+    </div>
+
     <script>
-        // --- 1. MODO OSCURO / TEMA ---
+        // --- TEMA ---
         const themeToggleBtn = document.getElementById('theme-toggle');
         const body = document.body;
         if (localStorage.getItem('aurora-theme') === 'dark') { body.classList.add('dark-mode'); themeToggleBtn.textContent = '☀️ Interfaz Clara'; }
@@ -273,128 +240,97 @@
             localStorage.setItem('aurora-theme', isDark ? 'dark' : 'light');
         });
 
-        // --- 2. FUNCIONES DEL MODAL DE DONACIÓN ---
-        function abrirModalDonacion() {
-            document.getElementById('modal-donacion').style.display = 'flex';
-        }
-        function cerrarModalDonacion() {
-            document.getElementById('modal-donacion').style.display = 'none';
-        }
+        // --- CONTROL DEL MODAL (CORREGIDO) ---
+        function abrirModalDonacion() { document.getElementById('modal-donacion').style.display = 'flex'; }
+        function cerrarModalDonacion() { document.getElementById('modal-donacion').style.display = 'none'; }
         window.onclick = function(event) {
             const modal = document.getElementById('modal-donacion');
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
+            if (event.target === modal) { modal.style.display = 'none'; }
         }
 
-        // --- 3. FUNCIONES DE LAS HERRAMIENTAS ---
-        function calcularMargen() {
-            const costo = parseFloat(document.getElementById('costo-prod').value);
-            const margen = parseFloat(document.getElementById('margen-obj').value);
-            if (!costo || !margen || margen >= 100) return;
-            const precioVenta = costo / (1 - (margen / 100));
-            const res = document.getElementById('res-margen');
+        // --- FUNCIONES DE HERRAMIENTAS ---
+
+        // 1. Dual Boot
+        function generarDualBoot() {
+            const gb = parseFloat(document.getElementById('gb-linux').value) || 300;
+            const mbExactos = gb * 1024;
+            const res = document.getElementById('res-dualboot');
             res.style.display = 'block';
-            res.innerHTML = `Vender a: <strong>$${precioVenta.toFixed(2)}</strong><br><small>Ganancia limpia: $${(precioVenta - costo).toFixed(2)}</small>`;
+            res.innerHTML = `<strong>Checklist de Seguridad (Windows 11):</strong><br>
+            1. ⚠️ Desactiva el "Fast Startup" en Opciones de Energía.<br>
+            2. ⚠️ Entra a la BIOS y deshabilita "Secure Boot".<br>
+            3. 💽 En el Administrador de Discos, reduce el volumen exactamente: <strong>${mbExactos} MB</strong> para asignar ${gb}GB limpios a Ubuntu/Xubuntu.`;
         }
 
-        function dividirCuenta() {
-            const total = parseFloat(document.getElementById('cuenta-total').value);
-            const propina = parseFloat(document.getElementById('cuenta-propina').value) || 0;
-            const personas = parseInt(document.getElementById('cuenta-personas').value) || 1;
-            if (!total) return;
-            const totalConPropina = total + (total * (propina / 100));
-            document.getElementById('resultado-cuenta').style.display = 'block'; 
-            document.getElementById('resultado-cuenta').innerHTML = `Factura + Propina: $${totalConPropina.toFixed(2)}<br>👉 <strong>Cada uno paga: $${(totalConPropina / personas).toFixed(2)}</strong>`;
+        // 2. Argumentos JVM
+        function generarJVM() {
+            const ram = parseFloat(document.getElementById('ram-total').value);
+            if (!ram) return;
+            const res = document.getElementById('res-jvm');
+            // Si tiene 8GB, el límite seguro son 4GB. Si es más, se deja 3GB-4GB para OS.
+            let limite = ram <= 8 ? 4 : ram - 4;
+            res.style.display = 'block';
+            res.innerHTML = `Para evitar bloqueos (ej. viendo a Auron jugar ORDER 13 mientras tienes procesos de fondo o servers de Project Zomboid):<br><br>
+            <strong style="color: #ef4444;">-Xms${limite}G -Xmx${limite}G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions</strong>`;
         }
 
-        function generarQR() {
-            const input = document.getElementById('qr-input').value;
-            if (!input) return;
-            const url = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(input)}&color=059669`;
-            document.getElementById('resultado-qr').style.display = 'block';
-            document.getElementById('resultado-qr').innerHTML = `<img src="${url}" style="border-radius:10px; margin-top:10px;">`;
+        // 3. Ticket Anomalías
+        function generarTicket() {
+            const vAntes = document.getElementById('vistas-antes').value;
+            const vAhora = document.getElementById('vistas-ahora').value;
+            if(!vAntes || !vAhora) return;
+            const res = document.getElementById('res-ticket');
+            res.style.display = 'block';
+            res.innerHTML = `<strong>Asunto:</strong> Anomalía crítica en contador de reproducciones / Analytics Bug\n
+            <strong>Mensaje:</strong>\n"Hola Equipo de Soporte. Escribo para reportar una caída severa e injustificada en las métricas de un video promovido. El algoritmo registró un alcance de ${Number(vAntes).toLocaleString()} visualizaciones, pero repentinamente el panel se actualizó mostrando únicamente ${Number(vAhora).toLocaleString()} vistas, perdiendo el registro real de interacción.\nSolicito una revisión manual de los logs de este video."`;
         }
 
-        function generarGuion() {
-            const tema = document.getElementById('tema-video').value;
-            if (!tema) return;
-            document.getElementById('res-guion').style.display = 'block';
-            document.getElementById('res-guion').innerHTML = `<strong>1. Gancho (0-3s):</strong> "El 90% de la gente hace esto mal en ${tema}."<br><strong>2. Valor (3-30s):</strong> Da 2 pasos accionables directo al grano.<br><strong>3. Llamado (30-35s):</strong> "Guarda este video para después."`;
+        // 4. Promo
+        function calcularPromo() {
+            const inv = parseFloat(document.getElementById('inversion').value);
+            const vistas = parseFloat(document.getElementById('vistas-ganadas').value);
+            if(!inv || !vistas) return;
+            const cpm = (inv / vistas) * 1000;
+            const res = document.getElementById('res-promo');
+            res.style.display = 'block';
+            res.innerHTML = `Estás pagando <strong>$${cpm.toFixed(2)}</strong> por cada 1,000 visualizaciones extras.<br><small>Si el CPM es muy alto, detén la campaña; el video no está reteniendo orgánicamente.</small>`;
         }
 
-        function calcularZonas() {
-            const horaInput = document.getElementById('hora-local').value;
-            if (!horaInput) return;
-            const [h, m] = horaInput.split(':').map(Number);
-            let d = new Date(); d.setHours(h); d.setMinutes(m);
-            const formatHour = (offset) => {
-                let temp = new Date(d.getTime() + offset * 3600000);
-                return temp.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-            };
-            document.getElementById('res-zonas').style.display = 'block';
-            document.getElementById('res-zonas').innerHTML = `🇨🇴 Col/Perú: ${horaInput}<br>🇲🇽 México (CDMX): ${formatHour(-1)}<br>🇦🇷 Arg/Chile: ${formatHour(2)}<br>🇪🇸 España: ${formatHour(7)}`;
+        // 5. Costos Gastronómicos
+        function calcularProyectoFisico() {
+            const insumos = parseFloat(document.getElementById('costo-ingredientes').value);
+            const empaque = parseFloat(document.getElementById('costo-empaque').value);
+            const margen = parseFloat(document.getElementById('margen-proyecto').value);
+            if(!insumos || !empaque || !margen) return;
+            const costoTotal = insumos + empaque;
+            const precioVenta = costoTotal / (1 - (margen / 100));
+            const res = document.getElementById('res-costos');
+            res.style.display = 'block';
+            res.innerHTML = `Costo Producción + Empaque/Vaso: $${costoTotal.toFixed(2)}<br>
+            <strong>Vender al público en: $${precioVenta.toFixed(2)}</strong> para un ${margen}% de ganancia limpia.`;
         }
 
-        function generarGamertag() {
-            const p1 = ["Ninja", "Shadow", "Cyber", "Neon", "Pixel", "Cosmic", "Ghost"];
-            const p2 = ["Hunter", "Walker", "Viper", "Wolf", "Strike", "Pulse", "Wanderer"];
-            const name = p1[Math.floor(Math.random()*p1.length)] + p2[Math.floor(Math.random()*p2.length)] + Math.floor(Math.random()*99);
-            document.getElementById('res-gamertag').style.display = 'block'; 
-            document.getElementById('res-gamertag').textContent = name;
+        // 6. Landing Pages
+        function generarLanding() {
+            const nombre = document.getElementById('nombre-proyecto').value || "Mi Proyecto";
+            const res = document.getElementById('res-landing');
+            const textarea = document.getElementById('codigo-html');
+            res.style.display = 'block';
+            textarea.value = `<!DOCTYPE html>\n<html lang="es">\n<head>\n<title>${nombre}</title>\n<style>body{font-family:sans-serif; text-align:center; padding:50px; background:#f4f4f9;}</style>\n</head>\n<body>\n<h1>Bienvenido a ${nombre}</h1>\n<p>Sitio web en construcción.</p>\n</body>\n</html>`;
         }
 
-        function generarAPA() {
-            const autor = document.getElementById('apa-autor').value;
-            const ano = document.getElementById('apa-ano').value;
-            const titulo = document.getElementById('apa-titulo').value;
-            if(!autor || !ano || !titulo) return;
-            document.getElementById('res-apa').style.display = 'block';
-            document.getElementById('res-apa').innerHTML = `${autor}. (${ano}). <em>${titulo}</em>.`;
-        }
-
-        function limpiarTexto() {
-            const text = document.getElementById('texto-sucio').value;
-            if(!text) return;
-            const limpio = text.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
-            document.getElementById('res-limpio').style.display = 'block';
-            document.getElementById('res-limpio').textContent = limpio;
-        }
-
-        function traducirCorreo() {
-            const tipo = document.getElementById('tipo-correo').value;
-            let txt = "";
-            if(tipo === "1") txt = "Lamentablemente, este requerimiento cae fuera de mis responsabilidades actuales. Te sugiero contactar al área correspondiente.";
-            if(tipo === "2") txt = "Como mencioné en nuestro correo anterior adjunto, los documentos ya fueron entregados. Quedo atento a tus comentarios.";
-            if(tipo === "3") txt = "Para garantizar que esto se ejecute con calidad, necesitaré un poco más de contexto o documentación técnica al respecto.";
-            document.getElementById('res-correo').style.display = 'block'; 
-            document.getElementById('res-correo').innerHTML = `<strong>Versión Corporativa:</strong><br><br>${txt}`;
-        }
-
-        function calcularEspacio() {
-            const gb = parseFloat(document.getElementById('gb-caja').value);
-            if(!gb) return;
-            const real = (gb * 1000 * 1000 * 1000) / (1024 * 1024 * 1024);
-            document.getElementById('res-espacio').style.display = 'block';
-            document.getElementById('res-espacio').innerHTML = `En tu PC se mostrarán <strong>${real.toFixed(1)} GB</strong> libres reales.`;
-        }
-
-        function calcularSueno() {
-            const d = new Date();
-            const formatTime = (date) => date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-            let c1 = new Date(d.getTime() + (15 + 90*4)*60000); 
-            let c2 = new Date(d.getTime() + (15 + 90*5)*60000); 
-            let c3 = new Date(d.getTime() + (15 + 90*6)*60000); 
-            document.getElementById('res-sueno').style.display = 'block';
-            document.getElementById('res-sueno').innerHTML = `Alarmas sugeridas (basado en ciclos de 90min):<br><br>⏰ ${formatTime(c1)} (6h)<br>⏰ <strong>${formatTime(c2)} (7.5h) - Ideal</strong><br>⏰ ${formatTime(c3)} (9h)`;
-        }
-
-        function convertirCocina() {
-            const f = parseFloat(document.getElementById('grados-f').value);
-            if(!f) return;
-            const c = (f - 32) * 5/9;
-            document.getElementById('res-cocina').style.display = 'block';
-            document.getElementById('res-cocina').innerHTML = `${f}°F equivale a <strong>${Math.round(c)}°C</strong>.`;
+        // 7. Petición Legal
+        function generarPeticion() {
+            const nombre = document.getElementById('nombre-peticionario').value || "[TU NOMBRE]";
+            const ciudad = document.getElementById('ciudad').value || "Cali";
+            const entidad = document.getElementById('entidad').value;
+            const res = document.getElementById('res-peticion');
+            res.style.display = 'block';
+            res.innerHTML = `<strong>DERECHO DE PETICIÓN (Art. 23 Constitución Política)</strong>\n\n
+            <strong>Ciudad y Fecha:</strong> ${ciudad}, [FECHA DE HOY]\n
+            <strong>Señores:</strong> ${entidad}\n
+            <strong>Asunto:</strong> Solicitud de Información / Revisión Administrativa.\n\n
+            Yo, ${nombre}, identificado(a) como aparece al pie de mi firma, actuando en nombre propio, acudo a esta entidad administrativa para presentar una solicitud formal con el fin de obtener respuesta de fondo y clara respecto a mi proceso en sus plataformas.\n\n[Escribe aquí tu problema puntual]`;
         }
     </script>
 </body>
