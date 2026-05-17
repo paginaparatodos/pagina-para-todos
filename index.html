@@ -35,7 +35,9 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: var(--bg-gradient); background-size: 200% 200%; animation: gradientBG 12s ease infinite; color: var(--text-main); min-height: 100vh; transition: color 0.4s ease, background 0.4s ease; }
+        
+        /* Se añade padding-bottom para que el anuncio anclado no tape el contenido */
+        body { background: var(--bg-gradient); background-size: 200% 200%; animation: gradientBG 12s ease infinite; color: var(--text-main); min-height: 100vh; transition: color 0.4s ease, background 0.4s ease; padding-bottom: 70px; }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
         header { padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 100; }
@@ -64,8 +66,16 @@
 
         .result-box { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--highlight); display: none; font-weight: 500; word-break: break-word; animation: fadeIn 0.4s ease; font-size: 0.95rem; }
 
+        /* ESTILOS DE ESPACIOS PUBLICITARIOS */
         .ad-notice-card { background: var(--ad-bg); border: 2px solid var(--ad-border); text-align: center; padding: 2rem; margin-bottom: 4rem; border-radius: 24px; backdrop-filter: blur(10px); }
-        .ad-placeholder { background: var(--result-bg); border: 2px dashed var(--text-muted); padding: 2rem; border-radius: 12px; color: var(--text-muted); font-size: 0.95rem; margin-top: 1.5rem; display: flex; justify-content: center; align-items: center; min-height: 100px; }
+        
+        /* Banner principal / Medio / Final */
+        .ad-placeholder { background: var(--result-bg); border: 2px dashed var(--text-muted); padding: 2rem; border-radius: 12px; color: var(--text-muted); font-size: 0.95rem; margin-top: 1.5rem; display: flex; justify-content: center; align-items: center; min-height: 100px; text-align: center; }
+        .ad-mid-banner { margin: 0 auto 4rem auto; max-width: 900px; }
+
+        /* Banner Anclado (Sticky Inferior) */
+        .ad-sticky-bottom { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--card-bg); border-top: 1px solid var(--card-border); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; padding: 8px; z-index: 999; box-shadow: 0 -4px 10px rgba(0,0,0,0.1); }
+        .ad-sticky-placeholder { width: 320px; height: 50px; background: var(--result-bg); border: 1px dashed var(--text-muted); border-radius: 8px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-size: 0.8rem; }
         
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @media (max-width: 768px) { header { flex-direction: column; gap: 1rem; } main { padding: 0 1rem; } }
@@ -79,14 +89,14 @@
     </header>
 
     <main>
-        <!-- AVISO DE MONETIZACIÓN -->
+        <!-- AVISO DE MONETIZACIÓN Y ANUNCIO 1 (HEADER) -->
         <div class="ad-notice-card">
             <h3 style="color: var(--ad-border); font-size: 1.6rem; margin-bottom: 0.8rem;">📢 Sobre la publicidad en esta web</h3>
             <p style="font-size: 1.1rem; max-width: 750px; margin: 0 auto; color: var(--text-main); line-height: 1.6;">
                 He decidido monetizar esta página utilizando anuncios publicitarios. Los ingresos generados por tus visitas están destinados directamente a financiar mis estudios técnicos. ¡Gracias por tu apoyo y por usar estas herramientas!
             </p>
             <div class="ad-placeholder">
-                [ Espacio reservado para Banner Publicitario - Google AdSense ]
+                [ Espacio reservado para Banner Principal - Google AdSense ]
             </div>
         </div>
 
@@ -94,7 +104,6 @@
         <section class="category-section">
             <h2 class="category-title">💻 Hardware y Sistemas</h2>
             <div class="grid-container">
-                <!-- VRAM y SWAP -->
                 <article class="glass-card">
                     <h3>⚙️ Optimizador VRAM / SWAP</h3>
                     <p>Calcula la RAM gráfica integrada y el espacio de intercambio Linux según tu RAM total para evitar cuellos de botella.</p>
@@ -103,7 +112,6 @@
                     <div id="res-hw" class="result-box"></div>
                 </article>
 
-                <!-- Dual Boot -->
                 <article class="glass-card">
                     <h3>🐧 Asistente Dual-Boot</h3>
                     <p>Guía de seguridad antes de reducir particiones en Windows 11 para instalar distribuciones Linux.</p>
@@ -112,7 +120,6 @@
                     <div id="res-dualboot" class="result-box"></div>
                 </article>
 
-                <!-- Argumentos JVM -->
                 <article class="glass-card">
                     <h3>🎮 Argumentos JVM</h3>
                     <p>Evita que juegos pesados o servidores multijugador congelen tu equipo. Ideal para laptops limitadas.</p>
@@ -121,7 +128,6 @@
                     <div id="res-jvm" class="result-box" style="font-family: monospace;"></div>
                 </article>
 
-                <!-- Mods Fabric -->
                 <article class="glass-card">
                     <h3>🚀 Optimizador de Mods (Fabric)</h3>
                     <p>Descubre qué mods base necesitas instalar sí o sí en Fabric para ganar FPS en sandbox sin quemar la RAM.</p>
@@ -135,11 +141,15 @@
             </div>
         </section>
 
+        <!-- ANUNCIO 2 (MEDIO DE PÁGINA) -->
+        <div class="ad-placeholder ad-mid-banner">
+            [ Espacio reservado para Banner Horizontal Medio - Google AdSense ]
+        </div>
+
         <!-- HERRAMIENTAS PARA CREADORES -->
         <section class="category-section">
             <h2 class="category-title">🎥 Creadores y Analíticas</h2>
             <div class="grid-container">
-                <!-- Fábrica de Ganchos -->
                 <article class="glass-card">
                     <h3>🎣 Fábrica de Ganchos Virales</h3>
                     <p>¿Tus videos no retienen? Ingresa tu tema y obtén 3 "Hooks" diseñados psicológicamente para los primeros 3 segundos.</p>
@@ -148,7 +158,6 @@
                     <div id="res-hook" class="result-box" style="white-space: pre-line;"></div>
                 </article>
 
-                <!-- Ticket Soporte Anomalías -->
                 <article class="glass-card">
                     <h3>📉 Auditor de Visibilidad (Tickets)</h3>
                     <p>Genera un reporte formal si las analíticas de tu video fallan abruptamente (caída masiva de vistas) para soporte técnico.</p>
@@ -160,7 +169,6 @@
                     <div id="res-ticket" class="result-box" style="white-space: pre-line;"></div>
                 </article>
 
-                <!-- ROI Promoción -->
                 <article class="glass-card">
                     <h3>💰 Analítica de Promoción</h3>
                     <p>Calcula el Costo por Mil (CPM) y decide si vale la pena seguir pagando por promocionar tus videos cortos.</p>
@@ -172,7 +180,6 @@
                     <div id="res-promo" class="result-box"></div>
                 </article>
 
-                <!-- Creador de Enlaces UTM -->
                 <article class="glass-card">
                     <h3>🔗 Generador de Enlaces (UTM)</h3>
                     <p>Crea links rastreables. Si pones tu web en un video viral, sabrás exactamente cuánto tráfico te aportó.</p>
@@ -192,7 +199,6 @@
         <section class="category-section">
             <h2 class="category-title">🚀 Proyectos Físicos y Web</h2>
             <div class="grid-container">
-                <!-- Escalador de Producción -->
                 <article class="glass-card">
                     <h3>📦 Escalador de Producción</h3>
                     <p>Tienes materiales para 1 unidad. ¿Cuántos gramos/insumos necesitas para 150? Escríbelo y escálalo al instante.</p>
@@ -205,10 +211,9 @@
                     <div id="res-escala" class="result-box"></div>
                 </article>
 
-                <!-- Costos Gastronómicos -->
                 <article class="glass-card">
                     <h3>🧁 Márgenes y Empaques</h3>
-                    <p>Calcula el precio final de venta para proyectos donde el envase suma costo directo.</p>
+                    <p>Calcula el precio final de venta para proyectos donde el envase suma costo directo (como vasos comestibles).</p>
                     <div class="input-group">
                         <input type="number" id="costo-ingredientes" placeholder="Insumos ($)">
                         <input type="number" id="costo-empaque" placeholder="Empaque ($)">
@@ -218,7 +223,6 @@
                     <div id="res-costos" class="result-box"></div>
                 </article>
 
-                <!-- Landing Page Generator -->
                 <article class="glass-card">
                     <h3>🌐 Generador Landing Pages</h3>
                     <p>Crea el código HTML base, estructurado y listo para alojar gratuitamente como presentación de tu producto.</p>
@@ -235,7 +239,6 @@
         <section class="category-section">
             <h2 class="category-title">📄 Trámites y Estudio Administrativo</h2>
             <div class="grid-container">
-                <!-- Calculadora Etapa Práctica -->
                 <article class="glass-card">
                     <h3>⏳ Calculadora Etapa Práctica</h3>
                     <p>¿Cuántas horas de práctica técnica te exigen? Descubre el tiempo exacto en meses y días para certificarte.</p>
@@ -247,7 +250,6 @@
                     <div id="res-practicas" class="result-box"></div>
                 </article>
 
-                <!-- Calculadora de Notas Técnicas -->
                 <article class="glass-card">
                     <h3>📊 Conversor de Competencias</h3>
                     <p>Convierte tus resultados por porcentaje a los sistemas de evaluación cualitativa institucionales.</p>
@@ -256,7 +258,6 @@
                     <div id="res-nota" class="result-box"></div>
                 </article>
 
-                <!-- Derecho de Petición -->
                 <article class="glass-card">
                     <h3>⚖️ Generador de Peticiones</h3>
                     <p>Plantilla legal para solicitar actualizaciones de datos o certificados en plataformas estatales/educativas.</p>
@@ -274,7 +275,19 @@
                 </article>
             </div>
         </section>
+
+        <!-- ANUNCIO 3 (FINAL DE PÁGINA) -->
+        <div class="ad-placeholder ad-mid-banner" style="margin-bottom: 2rem;">
+            [ Espacio reservado para Banner Horizontal Final - Google AdSense ]
+        </div>
     </main>
+
+    <!-- ANUNCIO 4 (STICKY / ANCLADO INFERIOR) -->
+    <div class="ad-sticky-bottom">
+        <div class="ad-sticky-placeholder">
+            [ Espacio para Banner Anclado (AdSense Anchor) ]
+        </div>
+    </div>
 
     <script>
         // --- TEMA ---
@@ -289,14 +302,14 @@
 
         // --- FUNCIONES DE HERRAMIENTAS ---
 
-        // VRAM / SWAP (NUEVO)
+        // VRAM / SWAP
         function calcularHW() {
             const ram = parseFloat(document.getElementById('ram-hw').value);
             if(!ram) return;
             let vram = ram <= 8 ? "1.5GB a 2GB" : "4GB";
             let swap = ram <= 8 ? "8GB (Igual a tu RAM)" : "4GB (Con 16+ no necesitas tanta)";
             document.getElementById('res-hw').style.display = 'block';
-            document.getElementById('res-hw').innerHTML = `🔧 <strong>Recomendación para ${ram}GB:</strong><br><br>🎮 <strong>En la BIOS (VRAM Gráficos Integrados):</strong> Asigna ${vram}. Más de esto asfixiará a Windows.<br>🐧 <strong>En Linux (Partición SWAP):</strong> Crea una de ${swap} para evitar cuelgues cuando la RAM se sature.`;
+            document.getElementById('res-hw').innerHTML = `🔧 <strong>Recomendación para ${ram}GB:</strong><br><br>🎮 <strong>En la BIOS (VRAM Gráficos Integrados):</strong> Asigna ${vram}. Más de esto asfixiará al OS.<br>🐧 <strong>En Linux (Partición SWAP):</strong> Crea una de ${swap} para evitar cuelgues cuando la RAM se sature.`;
         }
 
         // Dual Boot
@@ -313,7 +326,7 @@
             if (!ram) return;
             let limite = ram <= 8 ? 4 : ram - 4;
             document.getElementById('res-jvm').style.display = 'block';
-            document.getElementById('res-jvm').innerHTML = `Para correr mods pesados estables:<br><br><strong style="color: #ef4444;">-Xms${limite}G -Xmx${limite}G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions</strong>`;
+            document.getElementById('res-jvm').innerHTML = `Para correr mods pesados estables (ej. ORDER 13 / Project Zomboid):<br><br><strong style="color: #ef4444;">-Xms${limite}G -Xmx${limite}G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions</strong>`;
         }
 
         // Mods Fabric
@@ -328,7 +341,7 @@
             }
         }
 
-        // Ganchos Virales (NUEVO)
+        // Ganchos Virales
         function generarHooks() {
             const tema = document.getElementById('tema-hook').value;
             if(!tema) return;
@@ -366,7 +379,7 @@
             document.getElementById('res-utm').innerHTML = `<a href="${utmLink}" target="_blank" style="color: var(--highlight); font-weight:bold;">${utmLink}</a>`;
         }
 
-        // Escalador Producción (NUEVO)
+        // Escalador Producción
         function escalarProduccion() {
             const nombre = document.getElementById('insumo-nombre').value || "Material";
             const base = parseFloat(document.getElementById('insumo-cant').value);
@@ -391,19 +404,19 @@
 
         // Landing Pages
         function generarLanding() {
-            const nombre = document.getElementById('nombre-proyecto').value || "Mi Proyecto";
+            const nombre = document.getElementById('nombre-proyecto').value || "Mi Proyecto (Ej: Cookie Cup)";
             const textarea = document.getElementById('codigo-html');
             document.getElementById('res-landing').style.display = 'block';
             textarea.value = `<!DOCTYPE html>\n<html lang="es">\n<head>\n<title>${nombre}</title>\n<style>body{font-family:sans-serif; text-align:center; padding:50px;}</style>\n</head>\n<body>\n<h1>Bienvenido a ${nombre}</h1>\n<p>Sitio en construcción.</p>\n</body>\n</html>`;
         }
 
-        // Prácticas (NUEVO)
+        // Prácticas
         function calcularPracticas() {
             const totales = parseFloat(document.getElementById('horas-totales').value);
             const diarias = parseFloat(document.getElementById('horas-diarias').value);
             if(!totales || !diarias) return;
             const diasTotales = totales / diarias;
-            const meses = diasTotales / 20; // Asumiendo 20 días laborales al mes
+            const meses = diasTotales / 20;
             document.getElementById('res-practicas').style.display = 'block';
             document.getElementById('res-practicas').innerHTML = `🗓️ Tu etapa práctica durará aproximadamente:<br><br><strong>${diasTotales.toFixed(0)} Días hábiles</strong> (lo que equivale a unos <strong>${meses.toFixed(1)} Meses</strong>).`;
         }
