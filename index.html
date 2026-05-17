@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub de Utilidades - Tema Aurora</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            --card-bg: rgba(255, 255, 255, 0.45);
+            --card-border: rgba(255, 255, 255, 0.7);
+            --text-main: #1a202c;
+            --text-muted: #4a5568;
+            --accent-btn: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --btn-text: #064e3b;
+            --result-bg: rgba(255, 255, 255, 0.85);
+            --highlight: #059669;
+            --donate-bg: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --donate-border: #f59e0b;
+        }
+
+        body.dark-mode {
+            --bg-gradient: linear-gradient(135deg, #091236 0%, #1E215D 100%);
+            --card-bg: rgba(15, 23, 42, 0.55);
+            --card-border: rgba(56, 189, 248, 0.2);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-btn: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+            --btn-text: #ffffff;
+            --result-bg: rgba(15, 23, 42, 0.8);
+            --highlight: #38bdf8;
+            --donate-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --donate-border: #fbbf24;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg-gradient); background-size: 200% 200%; animation: gradientBG 12s ease infinite; color: var(--text-main); min-height: 100vh; transition: color 0.4s ease, background 0.4s ease; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        header { padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 100; }
+        header h2 { font-size: 1.8rem; letter-spacing: 1px; color: var(--highlight); }
+        #theme-toggle { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); padding: 0.6rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: bold; transition: all 0.3s ease; }
+        
+        main { max-width: 1300px; margin: 2rem auto; padding: 0 2rem; }
+        
+        .category-section { margin-bottom: 4rem; }
+        .category-title { font-size: 1.6rem; color: var(--text-main); border-bottom: 2px solid var(--highlight); padding-bottom: 0.5rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        .glass-card { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; transition: transform 0.3s; }
+        .glass-card:hover { transform: translateY(-5px); border-color: var(--highlight); }
+        .glass-card h3 { font-size: 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+        .glass-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; flex-grow: 1; }
+
+        input, select, textarea { width: 100%; padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 12px; border: 1px solid var(--card-border); background: var(--result-bg); color: var(--text-main); outline: none; transition: border-color 0.3s; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 1rem; }
+        .input-group input { margin-bottom: 0; }
+
+        button.action-btn { width: 100%; background: var(--accent-btn); color: var(--btn-text); border: none; padding: 1rem; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: auto; transition: transform 0.2s, filter 0.2s; }
+        button.action-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+
+        .result-box { margin-top: 1rem; padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--highlight); display: none; font-weight: 500; word-break: break-word; }
+
+        .donate-card { background: var(--donate-bg); border: 2px solid var(--donate-border); text-align: center; justify-content: center; align-items: center; padding: 2rem; margin-bottom: 3rem; border-radius: 20px; }
+        .btn-donate { display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; text-decoration: none; padding: 1rem 2rem; border-radius: 30px; font-weight: bold; font-size: 1.2rem; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>⚡ Hub de Utilidades Pro</h2>
+        <button id="theme-toggle">🌙 Interfaz Oscura</button>
+    </header>
+
+    <main>
+        <!-- SECCIÓN DE MONETIZACIÓN -->
+        <div class="donate-card">
+            <h3 style="color: var(--donate-border); font-size: 1.8rem; margin-bottom: 1rem;">☕ Apoya este proyecto</h3>
+            <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">Tratando de financiar mis estudios técnicos. Mantener estas herramientas gratuitas toma tiempo y esfuerzo. Si te han sido útiles para crear, estudiar o trabajar, ¡considera invitarme un café!</p>
+            <a href="#" class="btn-donate">💛 Invítame un Café</a>
+        </div>
+
+        <!-- CATEGORÍA: EMPRENDIMIENTO Y FINANZAS -->
+        <section class="category-section">
+            <h2 class="category-title">💼 Emprendimiento y Finanzas</h2>
+            <div class="grid-container">
+                <!-- 1. Margen de Ganancia -->
+                <article class="glass-card">
+                    <h3>📈 Calculadora de Margen</h3>
+                    <p>Calcula a qué precio debes vender tu producto para obtener la ganancia deseada.</p>
+                    <div class="input-group">
+                        <input type="number" id="costo-prod" placeholder="Costo de fabricarlo ($)">
+                        <input type="number" id="margen-obj" placeholder="Margen deseado (%)">
+                    </div>
+                    <button class="action-btn" onclick="calcularMargen()">Calcular Precio de Venta</button>
+                    <div id="res-margen" class="result-box"></div>
+                </article>
+
+                <!-- 2. Dividir Cuenta -->
+                <article class="glass-card">
+                    <h3>🍕 Dividir Cuenta</h3>
+                    <p>Factura de restaurante, propina y división exacta por persona.</p>
+                    <input type="number" id="cuenta-total" placeholder="Total factura ($)">
+                    <div class="input-group">
+                        <input type="number" id="cuenta-propina" placeholder="Propina (%)" value="10">
+                        <input type="number" id="cuenta-personas" placeholder="Nº Personas" value="2">
+                    </div>
+                    <button class="action-btn" onclick="dividirCuenta()">Calcular</button>
+                    <div id="resultado-cuenta" class="result-box"></div>
+                </article>
+
+                <!-- Herramienta Anterior: QR -->
+                <article class="glass-card">
+                    <h3>🔲 Generador QR</h3>
+                    <p>Convierte el menú de tu negocio o enlaces de proyectos físicos en un QR.</p>
+                    <input type="text" id="qr-input" placeholder="Enlace web...">
+                    <button class="action-btn" onclick="generarQR()">Crear QR</button>
+                    <div id="resultado-qr" class="result-box" style="text-align: center;"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: CREADORES DE CONTENIDO -->
+        <section class="category-section">
+            <h2 class="category-title">📱 Creadores y Gaming</h2>
+            <div class="grid-container">
+                <!-- 3. Estructura de Guion -->
+                <article class="glass-card">
+                    <h3>🎬 Guion de Video Corto</h3>
+                    <p>Ingresa el tema de tu video y obtén una estructura rápida para retener audiencia.</p>
+                    <input type="text" id="tema-video" placeholder="Ej: Cómo optimizar Windows">
+                    <button class="action-btn" onclick="generarGuion()">Crear Estructura</button>
+                    <div id="res-guion" class="result-box"></div>
+                </article>
+
+                <!-- 4. Zonas Horarias -->
+                <article class="glass-card">
+                    <h3>🌍 Coordinador Horario</h3>
+                    <p>Ingresa tu hora local y mira a qué hora equivale para tus amigos o comunidad en otros países.</p>
+                    <input type="time" id="hora-local">
+                    <button class="action-btn" onclick="calcularZonas()">Ver Horarios Mundiales</button>
+                    <div id="res-zonas" class="result-box"></div>
+                </article>
+
+                <!-- 5. Gamertags -->
+                <article class="glass-card">
+                    <h3>🎮 Generador de Gamertags</h3>
+                    <p>Combinación aleatoria para un nombre de usuario épico o canal nuevo.</p>
+                    <button class="action-btn" onclick="generarGamertag()">Generar Nombre Único</button>
+                    <div id="res-gamertag" class="result-box" style="text-align: center; font-size: 1.2rem; font-weight: bold;"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: ESTUDIO Y PRODUCTIVIDAD -->
+        <section class="category-section">
+            <h2 class="category-title">📚 Estudio y Productividad</h2>
+            <div class="grid-container">
+                <!-- 6. Generador de Referencias APA -->
+                <article class="glass-card">
+                    <h3>📑 Citas APA Automáticas</h3>
+                    <p>Crea la referencia de una página web para copiar y pegar en tus trabajos académicos.</p>
+                    <input type="text" id="apa-autor" placeholder="Autor (Apellido, Nombre)">
+                    <div class="input-group">
+                        <input type="number" id="apa-ano" placeholder="Año">
+                        <input type="text" id="apa-titulo" placeholder="Título del Artículo">
+                    </div>
+                    <button class="action-btn" onclick="generarAPA()">Generar Cita</button>
+                    <div id="res-apa" class="result-box"></div>
+                </article>
+
+                <!-- 7. Limpiador de Texto -->
+                <article class="glass-card">
+                    <h3>🧹 Limpiador de Formato</h3>
+                    <p>Pega texto de un PDF lleno de saltos de línea raros y obtén un párrafo limpio.</p>
+                    <textarea id="texto-sucio" rows="2" placeholder="Pega el texto aquí..."></textarea>
+                    <button class="action-btn" onclick="limpiarTexto()">Limpiar Texto</button>
+                    <div id="res-limpio" class="result-box"></div>
+                </article>
+
+                <!-- 8. Traductor Corporativo -->
+                <article class="glass-card">
+                    <h3>✉️ Filtro "Correo Profesional"</h3>
+                    <p>Transforma un texto frustrado en un mensaje diplomático y educado.</p>
+                    <select id="tipo-correo">
+                        <option value="1">"Este trabajo no me toca a mí"</option>
+                        <option value="2">"Ya te envié esto antes"</option>
+                        <option value="3">"No tengo idea de cómo hacer esto"</option>
+                    </select>
+                    <button class="action-btn" onclick="traducirCorreo()">Traducir a Corporativo</button>
+                    <div id="res-correo" class="result-box"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: HERRAMIENTAS TÉCNICAS Y COTIDIANAS -->
+        <section class="category-section">
+            <h2 class="category-title">🛠️ Utilidades Técnicas y Vida Diaria</h2>
+            <div class="grid-container">
+                <!-- 9. Almacenamiento Real -->
+                <article class="glass-card">
+                    <h3>💽 Almacenamiento Real</h3>
+                    <p>Descubre cuánto espacio útil tendrá realmente ese disco duro de X Gigabytes que vas a comprar.</p>
+                    <input type="number" id="gb-caja" placeholder="GB anunciados en la caja (Ej: 1000 para 1TB)">
+                    <button class="action-btn" onclick="calcularEspacio()">Calcular Capacidad Real</button>
+                    <div id="res-espacio" class="result-box"></div>
+                </article>
+
+                <!-- 10. Calculadora de Sueño -->
+                <article class="glass-card">
+                    <h3>💤 Ciclos de Sueño</h3>
+                    <p>Si te acuestas ahora, a qué hora debes poner la alarma para no despertar cansado.</p>
+                    <button class="action-btn" onclick="calcularSueno()">Calcular Alarmas</button>
+                    <div id="res-sueno" class="result-box"></div>
+                </article>
+
+                <!-- 11. Conversor de Cocina -->
+                <article class="glass-card">
+                    <h3>🍳 Conversor de Cocina</h3>
+                    <p>Adapta la temperatura del horno rápidamente de Fahrenheit a Celsius.</p>
+                    <input type="number" id="grados-f" placeholder="Temperatura en °F">
+                    <button class="action-btn" onclick="convertirCocina()">Convertir a °C</button>
+                    <div id="res-cocina" class="result-box"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- TEMA ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        if (localStorage.getItem('aurora-theme') === 'dark') { body.classList.add('dark-mode'); themeToggleBtn.textContent = '☀️ Interfaz Clara'; }
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode'); const isDark = body.classList.contains('dark-mode');
+            themeToggleBtn.textContent = isDark ? '☀️ Interfaz Clara' : '🌙 Interfaz Oscura';
+            localStorage.setItem('aurora-theme', isDark ? 'dark' : 'light');
+        });
+
+        // --- FUNCIONES NUEVAS Y EXISTENTES ---
+        
+        // 1. Margen de Ganancia
+        function calcularMargen() {
+            const costo = parseFloat(document.getElementById('costo-prod').value);
+            const margen = parseFloat(document.getElementById('margen-obj').value);
+            if (!costo || !margen || margen >= 100) return;
+            const precioVenta = costo / (1 - (margen / 100));
+            const res = document.getElementById('res-margen');
+            res.style.display = 'block';
+            res.innerHTML = `Precio final de venta: <strong>$${precioVenta.toFixed(2)}</strong><br><small>Ganancia limpia: $${(precioVenta - costo).toFixed(2)}</small>`;
+        }
+
+        // 2. Dividir Cuenta
+        function dividirCuenta() {
+            const total = parseFloat(document.getElementById('cuenta-total').value);
+            const propina = parseFloat(document.getElementById('cuenta-propina').value) || 0;
+            const personas = parseInt(document.getElementById('cuenta-personas').value) || 1;
+            if (!total) return;
+            const totalConPropina = total + (total * (propina / 100));
+            document.getElementById('resultado-cuenta').style.display = 'block'; 
+            document.getElementById('resultado-cuenta').innerHTML = `Factura + Propina: $${totalConPropina.toFixed(2)}<br>👉 <strong>Cada uno paga: $${(totalConPropina / personas).toFixed(2)}</strong>`;
+        }
+
+        // 3. Generador QR
+        function generarQR() {
+            const input = document.getElementById('qr-input').value;
+            if (!input) return;
+            const url = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(input)}&color=059669`;
+            document.getElementById('resultado-qr').style.display = 'block';
+            document.getElementById('resultado-qr').innerHTML = `<img src="${url}" style="border-radius:10px; margin-top:10px;">`;
+        }
+
+        // 4. Guion Corto
+        function generarGuion() {
+            const tema = document.getElementById('tema-video').value;
+            if (!tema) return;
+            const res = document.getElementById('res-guion');
+            res.style.display = 'block';
+            res.innerHTML = `<strong>1. Gancho (0-3s):</strong> "El 90% de la gente hace esto mal cuando se trata de ${tema}."<br><strong>2. Valor (3-30s):</strong> Ve directo al grano, da 2 pasos accionables sin relleno.<br><strong>3. Llamado (30-35s):</strong> "Guarda este video para cuando lo necesites."`;
+        }
+
+        // 5. Zonas Horarias
+        function calcularZonas() {
+            const horaInput = document.getElementById('hora-local').value;
+            if (!horaInput) return;
+            
+            // Asumiendo hora base Colombia (UTC-5) para el cálculo del MVP
+            const [h, m] = horaInput.split(':').map(Number);
+            let d = new Date(); d.setHours(h); d.setMinutes(m);
+            
+            const formatHour = (offset) => {
+                let temp = new Date(d.getTime() + offset * 3600000);
+                return temp.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            };
+            
+            // Colombia es UTC-5. Mexico (Centro) UTC-6. Arg UTC-3. España UTC+1/2 (Aprox +7 hrs de Col)
+            document.getElementById('res-zonas').style.display = 'block';
+            document.getElementById('res-zonas').innerHTML = `🇨🇴 Col/Perú: ${horaInput}<br>🇲🇽 México (CDMX): ${formatHour(-1)}<br>🇦🇷 Argentina/Chile: ${formatHour(2)}<br>🇪🇸 España: ${formatHour(7)}`;
+        }
+
+        // 6. Gamertags
+        function generarGamertag() {
+            const p1 = ["Ninja", "Shadow", "Cyber", "Neon", "Pixel", "Cosmic", "Ghost"];
+            const p2 = ["Hunter", "Walker", "Viper", "Wolf", "Strike", "Pulse", "Wanderer"];
+            const res = document.getElementById('res-gamertag');
+            const name = p1[Math.floor(Math.random()*p1.length)] + p2[Math.floor(Math.random()*p2.length)] + Math.floor(Math.random()*99);
+            res.style.display = 'block'; res.textContent = name;
+        }
+
+        // 7. APA
+        function generarAPA() {
+            const autor = document.getElementById('apa-autor').value;
+            const ano = document.getElementById('apa-ano').value;
+            const titulo = document.getElementById('apa-titulo').value;
+            if(!autor || !ano || !titulo) return;
+            document.getElementById('res-apa').style.display = 'block';
+            document.getElementById('res-apa').innerHTML = `${autor}. (${ano}). <em>${titulo}</em>.`;
+        }
+
+        // 8. Limpiador
+        function limpiarTexto() {
+            const text = document.getElementById('texto-sucio').value;
+            if(!text) return;
+            const limpio = text.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+            document.getElementById('res-limpio').style.display = 'block';
+            document.getElementById('res-limpio').textContent = limpio;
+        }
+
+        // 9. Traductor Correo
+        function traducirCorreo() {
+            const tipo = document.getElementById('tipo-correo').value;
+            const res = document.getElementById('res-correo');
+            let txt = "";
+            if(tipo === "1") txt = "Lamentablemente, este requerimiento cae fuera del alcance de mis responsabilidades actuales. Te sugiero contactar al departamento correspondiente.";
+            if(tipo === "2") txt = "Como mencioné en nuestro correo anterior adjunto, los documentos ya fueron entregados. Por favor, revísalos y quedo atento a tus comentarios.";
+            if(tipo === "3") txt = "Para garantizar que esto se ejecute con la mayor calidad, necesitaré un poco más de contexto o documentación técnica al respecto.";
+            res.style.display = 'block'; res.innerHTML = `<strong>Respuesta corporativa:</strong><br><br>${txt}`;
+        }
+
+        // 10. Almacenamiento Real
+        function calcularEspacio() {
+            const gb = parseFloat(document.getElementById('gb-caja').value);
+            if(!gb) return;
+            // Los fabricantes usan base 10 (1GB = 1000MB), Windows usa base 2 (1GB = 1024MB)
+            const real = (gb * 1000 * 1000 * 1000) / (1024 * 1024 * 1024);
+            document.getElementById('res-espacio').style.display = 'block';
+            document.getElementById('res-espacio').innerHTML = `Tu disco de ${gb}GB se mostrará en el sistema operativo con <strong>${real.toFixed(1)} GB</strong> libres reales.`;
+        }
+
+        // 11. Sueño
+        function calcularSueno() {
+            const d = new Date();
+            const formatTime = (date) => date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            // Añadir 15 min para dormir + ciclos de 90 min (1.5h)
+            let c1 = new Date(d.getTime() + (15 + 90*4)*60000); // 6 horas
+            let c2 = new Date(d.getTime() + (15 + 90*5)*60000); // 7.5 horas
+            let c3 = new Date(d.getTime() + (15 + 90*6)*60000); // 9 horas
+            document.getElementById('res-sueno').style.display = 'block';
+            document.getElementById('res-sueno').innerHTML = `Si te acuestas ya, pon tu alarma a estas horas para despertar entre ciclos de sueño:<br><br>⏰ ${formatTime(c1)} (6h)<br>⏰ <strong>${formatTime(c2)} (7.5h) - Ideal</strong><br>⏰ ${formatTime(c3)} (9h)`;
+        }
+
+        // 12. Cocina
+        function convertirCocina() {
+            const f = parseFloat(document.getElementById('grados-f').value);
+            if(!f) return;
+            const c = (f - 32) * 5/9;
+            document.getElementById('res-cocina').style.display = 'block';
+            document.getElementById('res-cocina').innerHTML = `${f}°F equivale a <strong>${Math.round(c)}°C</strong> para tu horno.`;
+        }
+    </script>
+</body>
+</html>
