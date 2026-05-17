@@ -2,445 +2,375 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hub Pro - Creadores y Desarrolladores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hub Pro - Utilidades Técnicas</title>
     <style>
-        /* TEMA AURORA / CYBER-TECH */
+        /* TEMA AURORA Y VARIABLES RESPONSIVAS */
         :root {
             --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            --card-bg: rgba(255, 255, 255, 0.45);
+            --card-bg: rgba(255, 255, 255, 0.5);
             --card-border: rgba(255, 255, 255, 0.7);
-            --text-main: #1a202c;
-            --text-muted: #4a5568;
-            --accent-btn: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-            --btn-text: #064e3b;
-            --result-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent-btn: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            --btn-text: #ffffff;
+            --result-bg: rgba(255, 255, 255, 0.9);
             --highlight: #059669;
             --ad-bg: rgba(255, 255, 255, 0.6);
-            --ad-border: #6366f1;
+            --affiliate-bg: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
         }
 
         body.dark-mode {
-            --bg-gradient: linear-gradient(135deg, #091236 0%, #1E215D 100%);
-            --card-bg: rgba(15, 23, 42, 0.55);
-            --card-border: rgba(56, 189, 248, 0.2);
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --card-border: rgba(99, 102, 241, 0.2);
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --accent-btn: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+            --accent-btn: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
             --btn-text: #ffffff;
             --result-bg: rgba(15, 23, 42, 0.8);
-            --highlight: #38bdf8;
-            --ad-bg: rgba(15, 23, 42, 0.7);
-            --ad-border: #818cf8;
+            --highlight: #818cf8;
+            --ad-bg: rgba(30, 41, 59, 0.8);
+            --affiliate-bg: linear-gradient(135deg, #451a03 0%, #78350f 100%);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
         
-        /* Se añade padding-bottom para que el anuncio anclado no tape el contenido */
-        body { background: var(--bg-gradient); background-size: 200% 200%; animation: gradientBG 12s ease infinite; color: var(--text-main); min-height: 100vh; transition: color 0.4s ease, background 0.4s ease; padding-bottom: 70px; }
+        html { scroll-behavior: smooth; }
+        
+        /* Padding inferior extra para el botón flotante en móviles */
+        body { background: var(--bg-gradient); background-size: 200% 200%; animation: gradientBG 12s ease infinite; color: var(--text-main); min-height: 100vh; transition: color 0.4s ease, background 0.4s ease; padding-bottom: 90px; }
         @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
-        header { padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 100; }
-        header h2 { font-size: 1.8rem; letter-spacing: 1px; color: var(--highlight); text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        #theme-toggle { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); padding: 0.6rem 1.2rem; border-radius: 30px; cursor: pointer; font-weight: bold; transition: all 0.3s ease; }
-        #theme-toggle:hover { transform: scale(1.05); }
-
-        main { max-width: 1300px; margin: 3rem auto; padding: 0 2rem; }
+        /* HEADER PULIDO PARA MÓVIL */
+        header { padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        header h2 { font-size: 1.5rem; letter-spacing: 0.5px; color: var(--highlight); font-weight: 800; }
+        #theme-toggle { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: transform 0.2s; }
         
-        .category-section { margin-bottom: 4rem; }
-        .category-title { font-size: 1.6rem; color: var(--text-main); border-bottom: 2px solid var(--highlight); padding-bottom: 0.5rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; }
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        main { max-width: 1200px; margin: 2rem auto; padding: 0 1.2rem; }
+        
+        /* CATEGORÍAS */
+        .category-section { margin-bottom: 3.5rem; scroll-margin-top: 80px; }
+        .category-title { font-size: 1.4rem; color: var(--text-main); border-bottom: 2px solid var(--highlight); padding-bottom: 0.4rem; margin-bottom: 1.5rem; font-weight: 800; display: inline-block; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
 
-        .glass-card { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 24px; padding: 2rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s; }
-        .glass-card:hover { transform: translateY(-5px); border-color: var(--highlight); }
-        .glass-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
-        .glass-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5; flex-grow: 1; }
+        /* TARJETAS GLASSMORPHISM OPTIMIZADAS */
+        .glass-card { background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: 20px; padding: 1.5rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; transition: transform 0.2s; }
+        .glass-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 8px; }
+        .glass-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; line-height: 1.5; flex-grow: 1; }
 
-        input, select, textarea { width: 100%; padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 12px; border: 1px solid var(--card-border); background: var(--result-bg); color: var(--text-main); outline: none; font-size: 1rem; transition: border-color 0.3s; resize: vertical; }
-        .input-group { display: flex; gap: 10px; margin-bottom: 1rem; }
+        /* CONTROLES TÁCTILES (Mínimo 44px de alto para dedos) */
+        input, select, textarea { width: 100%; padding: 0.9rem 1rem; margin-bottom: 1rem; border-radius: 12px; border: 1px solid var(--card-border); background: var(--result-bg); color: var(--text-main); outline: none; font-size: 1rem; transition: border-color 0.3s; }
+        .input-group { display: flex; gap: 8px; margin-bottom: 1rem; }
         .input-group input { margin-bottom: 0; }
-        input:focus, select:focus, textarea:focus { border-color: var(--highlight); }
+        input:focus, select:focus, textarea:focus { border-color: var(--highlight); box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2); }
 
-        button.action-btn { width: 100%; background: var(--accent-btn); color: var(--btn-text); border: none; padding: 1rem; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: transform 0.2s, filter 0.2s; }
-        button.action-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+        button.action-btn { width: 100%; background: var(--accent-btn); color: var(--btn-text); border: none; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.1s; }
+        button.action-btn:active { transform: scale(0.98); }
 
-        .result-box { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 5px solid var(--highlight); display: none; font-weight: 500; word-break: break-word; animation: fadeIn 0.4s ease; font-size: 0.95rem; }
+        .result-box { margin-top: 1.2rem; padding: 1rem; border-radius: 12px; background: var(--result-bg); border-left: 4px solid var(--highlight); display: none; font-weight: 500; font-size: 0.9rem; word-break: break-word; animation: fadeIn 0.3s ease; }
 
-        /* ESTILOS DE ESPACIOS PUBLICITARIOS */
-        .ad-notice-card { background: var(--ad-bg); border: 2px solid var(--ad-border); text-align: center; padding: 2rem; margin-bottom: 4rem; border-radius: 24px; backdrop-filter: blur(10px); }
+        /* --- ZONAS DE MONETIZACIÓN --- */
         
-        /* Banner principal / Medio / Final */
-        .ad-placeholder { background: var(--result-bg); border: 2px dashed var(--text-muted); padding: 2rem; border-radius: 12px; color: var(--text-muted); font-size: 0.95rem; margin-top: 1.5rem; display: flex; justify-content: center; align-items: center; min-height: 100px; text-align: center; }
-        .ad-mid-banner { margin: 0 auto 4rem auto; max-width: 900px; }
-
-        /* Banner Anclado (Sticky Inferior) */
-        .ad-sticky-bottom { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--card-bg); border-top: 1px solid var(--card-border); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; padding: 8px; z-index: 999; box-shadow: 0 -4px 10px rgba(0,0,0,0.1); }
-        .ad-sticky-placeholder { width: 320px; height: 50px; background: var(--result-bg); border: 1px dashed var(--text-muted); border-radius: 8px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-size: 0.8rem; }
+        /* 1. Anuncios (Adsterra / Monetag) */
+        .ad-placeholder { background: var(--ad-bg); border: 1px dashed var(--text-muted); border-radius: 16px; padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; margin: 2rem 0; min-height: 100px; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px); }
         
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        @media (max-width: 768px) { header { flex-direction: column; gap: 1rem; } main { padding: 0 1rem; } }
+        /* 2. Tarjeta de Afiliados */
+        .affiliate-card { background: var(--affiliate-bg); border: 1px solid rgba(245, 158, 11, 0.3); position: relative; overflow: hidden; }
+        .affiliate-badge { position: absolute; top: 0; right: 0; background: #f59e0b; color: white; font-size: 0.7rem; padding: 4px 10px; border-bottom-left-radius: 12px; font-weight: bold; }
+        .btn-affiliate { background: #1e293b; color: white; text-align: center; text-decoration: none; padding: 0.8rem; border-radius: 10px; font-weight: bold; margin-top: 1rem; display: block; font-size: 0.95rem; }
+        
+        /* 3. Botón Flotante (Aportes) */
+        .floating-support-btn { position: fixed; bottom: 20px; right: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); cursor: pointer; z-index: 998; border: none; transition: transform 0.2s; }
+        .floating-support-btn:active { transform: scale(0.9); }
+        
+        /* MODAL DONACIÓN (Móvil Optimizado) */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); z-index: 1000; align-items: flex-end; /* Aparece desde abajo en móvil */ justify-content: center; }
+        .modal-content { width: 100%; max-width: 500px; background: var(--card-bg); border-top: 1px solid var(--card-border); padding: 2rem 1.5rem; border-radius: 24px 24px 0 0; position: relative; animation: slideUp 0.3s ease-out; max-height: 90vh; overflow-y: auto; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-main); font-weight: bold; background: var(--result-bg); width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+        .pay-card { background: var(--result-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.2rem; margin-top: 1rem; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        /* Ajustes Tablet/Desktop para el Modal */
+        @media (min-width: 768px) {
+            .modal-overlay { align-items: center; padding: 1rem; }
+            .modal-content { border-radius: 24px; border: 1px solid var(--card-border); }
+        }
     </style>
 </head>
 <body>
 
     <header>
         <h2>⚡ Hub Pro</h2>
-        <button id="theme-toggle">🌙 Interfaz Oscura</button>
+        <button id="theme-toggle">🌙 Oscuro</button>
     </header>
 
     <main>
-        <!-- AVISO DE MONETIZACIÓN Y ANUNCIO 1 (HEADER) -->
-        <div class="ad-notice-card">
-            <h3 style="color: var(--ad-border); font-size: 1.6rem; margin-bottom: 0.8rem;">📢 Sobre la publicidad en esta web</h3>
-            <p style="font-size: 1.1rem; max-width: 750px; margin: 0 auto; color: var(--text-main); line-height: 1.6;">
-                He decidido monetizar esta página utilizando anuncios publicitarios. Los ingresos generados por tus visitas están destinados directamente a financiar mis estudios técnicos. ¡Gracias por tu apoyo y por usar estas herramientas!
-            </p>
-            <div class="ad-placeholder">
-                [ Espacio reservado para Banner Principal - Google AdSense ]
-            </div>
-        </div>
+        <!-- TEXTO INTRODUCTORIO -->
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted); font-size: 0.95rem;">
+            Herramientas gratuitas para creadores y estudiantes técnicos.<br>Desarrollado para optimizar tu tiempo y recursos.
+        </p>
 
-        <!-- HARDWARE Y SISTEMAS -->
+        <!-- 💻 CATEGORÍA 1: HARDWARE Y SISTEMAS -->
         <section class="category-section">
             <h2 class="category-title">💻 Hardware y Sistemas</h2>
             <div class="grid-container">
                 <article class="glass-card">
-                    <h3>⚙️ Optimizador VRAM / SWAP</h3>
-                    <p>Calcula la RAM gráfica integrada y el espacio de intercambio Linux según tu RAM total para evitar cuellos de botella.</p>
-                    <input type="number" id="ram-hw" placeholder="RAM física de tu PC (Ej: 8)">
-                    <button class="action-btn" onclick="calcularHW()">Calcular Asignación</button>
+                    <h3>⚙️ VRAM / SWAP</h3>
+                    <p>Evita cuellos de botella calculando la RAM gráfica integrada y el espacio de intercambio Linux según tu RAM total.</p>
+                    <input type="number" id="ram-hw" placeholder="RAM física total (Ej: 8)">
+                    <button class="action-btn" onclick="calcularHW()">Optimizar</button>
                     <div id="res-hw" class="result-box"></div>
                 </article>
 
                 <article class="glass-card">
-                    <h3>🐧 Asistente Dual-Boot</h3>
-                    <p>Guía de seguridad antes de reducir particiones en Windows 11 para instalar distribuciones Linux.</p>
-                    <input type="number" id="gb-linux" placeholder="Ej: 300 (GB a asignar a Linux)">
-                    <button class="action-btn" onclick="generarDualBoot()">Generar Checklist</button>
-                    <div id="res-dualboot" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
                     <h3>🎮 Argumentos JVM</h3>
-                    <p>Evita que juegos pesados o servidores multijugador congelen tu equipo. Ideal para laptops limitadas.</p>
-                    <input type="number" id="ram-total" placeholder="RAM total de tu PC (Ej: 8)">
+                    <p>Evita que juegos pesados congelen tu laptop asignando memoria correctamente.</p>
+                    <input type="number" id="ram-total" placeholder="RAM de tu PC (Ej: 8)">
                     <button class="action-btn" onclick="generarJVM()">Generar Código Launch</button>
                     <div id="res-jvm" class="result-box" style="font-family: monospace;"></div>
                 </article>
 
-                <article class="glass-card">
-                    <h3>🚀 Optimizador de Mods (Fabric)</h3>
-                    <p>Descubre qué mods base necesitas instalar sí o sí en Fabric para ganar FPS en sandbox sin quemar la RAM.</p>
-                    <select id="tipo-pc">
-                        <option value="bajos">Laptops / PC Gama Baja (4GB - 8GB RAM)</option>
-                        <option value="altos">PC Gama Alta (+16GB RAM)</option>
-                    </select>
-                    <button class="action-btn" onclick="recomendarMods()">Ver Mods Necesarios</button>
-                    <div id="res-mods" class="result-box" style="white-space: pre-line;"></div>
+                <!-- 🛒 ZONA AFILIADOS (EJEMPLO) -->
+                <article class="glass-card affiliate-card">
+                    <span class="affiliate-badge">Recomendado</span>
+                    <h3>🚀 ¿Tu PC se cuelga?</h3>
+                    <p style="color: #451a03;">Si intentas correr mods en Fabric o hacer Dual-Boot con 8GB, estás al límite. Subir a 16GB de RAM o cambiar a un SSD rápido es la solución más barata.</p>
+                    <!-- Aquí pondrás tu link de afiliado de Amazon o AliExpress -->
+                    <a href="#" target="_blank" class="btn-affiliate">Ver RAMs Compatibles en Amazon</a>
                 </article>
             </div>
         </section>
 
-        <!-- ANUNCIO 2 (MEDIO DE PÁGINA) -->
-        <div class="ad-placeholder ad-mid-banner">
-            [ Espacio reservado para Banner Horizontal Medio - Google AdSense ]
+        <!-- 📢 ZONA ANUNCIOS 1 (ADSTERRA) -->
+        <div class="ad-placeholder">
+            [ Espacio publicitario automático - Inserta Script de Adsterra/Monetag aquí ]
         </div>
 
-        <!-- HERRAMIENTAS PARA CREADORES -->
+        <!-- 🎥 CATEGORÍA 2: CREADORES -->
         <section class="category-section">
-            <h2 class="category-title">🎥 Creadores y Analíticas</h2>
+            <h2 class="category-title">🎥 Creadores y Redes</h2>
             <div class="grid-container">
                 <article class="glass-card">
-                    <h3>🎣 Fábrica de Ganchos Virales</h3>
-                    <p>¿Tus videos no retienen? Ingresa tu tema y obtén 3 "Hooks" diseñados psicológicamente para los primeros 3 segundos.</p>
-                    <input type="text" id="tema-hook" placeholder="Tema de tu video (Ej: Tips de Estudio)">
-                    <button class="action-btn" onclick="generarHooks()">Crear Ganchos</button>
-                    <div id="res-hook" class="result-box" style="white-space: pre-line;"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>📉 Auditor de Visibilidad (Tickets)</h3>
-                    <p>Genera un reporte formal si las analíticas de tu video fallan abruptamente (caída masiva de vistas) para soporte técnico.</p>
+                    <h3>📉 Auditor de Visibilidad</h3>
+                    <p>Genera un ticket formal si tus vistas cayeron masivamente (ej. de 1M a 300k) para enviarlo a soporte.</p>
                     <div class="input-group">
-                        <input type="number" id="vistas-antes" placeholder="Vistas originales">
+                        <input type="number" id="vistas-antes" placeholder="Vistas antes">
                         <input type="number" id="vistas-ahora" placeholder="Vistas actuales">
                     </div>
-                    <button class="action-btn" onclick="generarTicket()">Redactar Ticket Oficial</button>
+                    <button class="action-btn" onclick="generarTicket()">Redactar Ticket</button>
                     <div id="res-ticket" class="result-box" style="white-space: pre-line;"></div>
                 </article>
 
                 <article class="glass-card">
-                    <h3>💰 Analítica de Promoción</h3>
-                    <p>Calcula el Costo por Mil (CPM) y decide si vale la pena seguir pagando por promocionar tus videos cortos.</p>
-                    <div class="input-group">
-                        <input type="number" id="inversion" placeholder="Dinero invertido ($)">
-                        <input type="number" id="vistas-ganadas" placeholder="Vistas obtenidas">
-                    </div>
-                    <button class="action-btn" onclick="calcularPromo()">Calcular Rendimiento</button>
-                    <div id="res-promo" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>🔗 Generador de Enlaces (UTM)</h3>
-                    <p>Crea links rastreables. Si pones tu web en un video viral, sabrás exactamente cuánto tráfico te aportó.</p>
-                    <input type="text" id="url-base" placeholder="Tu página (Ej: https://tu-sitio.github.io)">
+                    <h3>🔗 Enlaces UTM (Rastreo)</h3>
+                    <p>Si pones tu web en un video, genera un enlace rastreable para saber exactamente cuánto tráfico te aporta esa red.</p>
+                    <input type="text" id="url-base" placeholder="URL (Ej: tu-sitio.github.io)">
                     <select id="utm-fuente">
                         <option value="tiktok">Tráfico desde TikTok</option>
-                        <option value="youtube">Tráfico desde YouTube</option>
                         <option value="instagram">Tráfico desde Instagram</option>
                     </select>
-                    <button class="action-btn" onclick="generarUTM()">Crear Link de Rastreo</button>
-                    <div id="res-utm" class="result-box" style="word-break: break-all;"></div>
+                    <button class="action-btn" onclick="generarUTM()">Crear Link</button>
+                    <div id="res-utm" class="result-box"></div>
                 </article>
             </div>
         </section>
 
-        <!-- EMPRENDIMIENTO Y WEB -->
+        <!-- 🚀 CATEGORÍA 3: PROYECTOS -->
         <section class="category-section">
-            <h2 class="category-title">🚀 Proyectos Físicos y Web</h2>
+            <h2 class="category-title">🚀 Proyectos y Web</h2>
             <div class="grid-container">
                 <article class="glass-card">
                     <h3>📦 Escalador de Producción</h3>
-                    <p>Tienes materiales para 1 unidad. ¿Cuántos gramos/insumos necesitas para 150? Escríbelo y escálalo al instante.</p>
+                    <p>Multiplica y calcula insumos al instante. Ideal si pasas de fabricar 1 empaque a 150 unidades.</p>
                     <div class="input-group">
-                        <input type="text" id="insumo-nombre" placeholder="Ej: Harina (gr)">
-                        <input type="number" id="insumo-cant" placeholder="Cantidad p/ 1 unidad">
+                        <input type="text" id="insumo-nombre" placeholder="Material">
+                        <input type="number" id="insumo-cant" placeholder="Cant. base">
                     </div>
-                    <input type="number" id="meta-produccion" placeholder="¿Cuántas unidades quieres hacer? (Ej: 150)">
+                    <input type="number" id="meta-produccion" placeholder="¿Cuántas unidades harás?">
                     <button class="action-btn" onclick="escalarProduccion()">Escalar Insumos</button>
                     <div id="res-escala" class="result-box"></div>
                 </article>
 
                 <article class="glass-card">
-                    <h3>🧁 Márgenes y Empaques</h3>
-                    <p>Calcula el precio final de venta para proyectos donde el envase suma costo directo (como vasos comestibles).</p>
-                    <div class="input-group">
-                        <input type="number" id="costo-ingredientes" placeholder="Insumos ($)">
-                        <input type="number" id="costo-empaque" placeholder="Empaque ($)">
-                    </div>
-                    <input type="number" id="margen-proyecto" placeholder="Margen de ganancia (%)" value="40">
-                    <button class="action-btn" onclick="calcularProyectoFisico()">Calcular Precio</button>
-                    <div id="res-costos" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>🌐 Generador Landing Pages</h3>
-                    <p>Crea el código HTML base, estructurado y listo para alojar gratuitamente como presentación de tu producto.</p>
-                    <input type="text" id="nombre-proyecto" placeholder="Nombre de tu proyecto">
-                    <button class="action-btn" onclick="generarLanding()">Generar Código HTML</button>
-                    <div id="res-landing" class="result-box">
-                        <textarea id="codigo-html" rows="4" readonly></textarea>
-                    </div>
+                    <h3>☁️ Distribuidor de Nube</h3>
+                    <p>Si pagas 2TB Premium, calcula cómo dividir eficientemente el espacio entre backups, videos crudos y datos de IA.</p>
+                    <input type="number" id="gb-nube" placeholder="Espacio total (Ej: 2000)">
+                    <button class="action-btn" onclick="calcularNube()">Optimizar Espacio</button>
+                    <div id="res-nube" class="result-box"></div>
                 </article>
             </div>
         </section>
 
-        <!-- ADMINISTRATIVAS / LEGALES LOCALES -->
+        <!-- 📢 ZONA ANUNCIOS 2 -->
+        <div class="ad-placeholder">
+            [ Espacio publicitario final - Banner Adsterra ]
+        </div>
+        
+        <!-- 📄 CATEGORÍA 4: TRÁMITES -->
         <section class="category-section">
-            <h2 class="category-title">📄 Trámites y Estudio Administrativo</h2>
+            <h2 class="category-title">📄 Trámites y Estudio</h2>
             <div class="grid-container">
                 <article class="glass-card">
-                    <h3>⏳ Calculadora Etapa Práctica</h3>
-                    <p>¿Cuántas horas de práctica técnica te exigen? Descubre el tiempo exacto en meses y días para certificarte.</p>
+                    <h3>⏳ Tiempo de Prácticas</h3>
+                    <p>Calcula el tiempo exacto en meses y días hábiles para certificar tus estudios técnicos.</p>
                     <div class="input-group">
-                        <input type="number" id="horas-totales" placeholder="Horas exigidas (Ej: 864)">
-                        <input type="number" id="horas-diarias" placeholder="Horas al día (Ej: 8)">
+                        <input type="number" id="horas-totales" placeholder="Horas exigidas">
+                        <input type="number" id="horas-diarias" placeholder="Horas al día">
                     </div>
-                    <button class="action-btn" onclick="calcularPracticas()">Calcular Tiempo</button>
+                    <button class="action-btn" onclick="calcularPracticas()">Calcular</button>
                     <div id="res-practicas" class="result-box"></div>
                 </article>
 
                 <article class="glass-card">
-                    <h3>📊 Conversor de Competencias</h3>
-                    <p>Convierte tus resultados por porcentaje a los sistemas de evaluación cualitativa institucionales.</p>
-                    <input type="number" id="porcentaje-nota" placeholder="Porcentaje obtenido (0 a 100%)">
-                    <button class="action-btn" onclick="calcularNota()">Evaluar Competencia</button>
-                    <div id="res-nota" class="result-box"></div>
-                </article>
-
-                <article class="glass-card">
-                    <h3>⚖️ Generador de Peticiones</h3>
-                    <p>Plantilla legal para solicitar actualizaciones de datos o certificados en plataformas estatales/educativas.</p>
-                    <div class="input-group">
-                        <input type="text" id="nombre-peticionario" placeholder="Tu Nombre">
-                        <input type="text" id="ciudad" placeholder="Ciudad (Ej: Cali)" value="Cali">
-                    </div>
+                    <h3>⚖️ Derecho de Petición</h3>
+                    <p>Plantilla legal para actualizar datos en plataformas gubernamentales o solicitar revisiones.</p>
+                    <input type="text" id="nombre-peticionario" placeholder="Tu Nombre">
                     <select id="entidad">
-                        <option value="Dirección General - Área Académica">Entidad Educativa (Académica)</option>
-                        <option value="Oficina de Sisbén y Planeación">DNP / Bases de Datos</option>
-                        <option value="Departamento de Soporte y Garantías">Retails y Tiendas</option>
+                        <option value="Dirección Académica">Entidad Educativa</option>
+                        <option value="Oficina de Planeación y Sisbén">Bases de Datos Estatales</option>
                     </select>
                     <button class="action-btn" onclick="generarPeticion()">Generar Formato</button>
                     <div id="res-peticion" class="result-box" style="white-space: pre-line; font-size: 0.85rem;"></div>
                 </article>
             </div>
         </section>
-
-        <!-- ANUNCIO 3 (FINAL DE PÁGINA) -->
-        <div class="ad-placeholder ad-mid-banner" style="margin-bottom: 2rem;">
-            [ Espacio reservado para Banner Horizontal Final - Google AdSense ]
-        </div>
     </main>
 
-    <!-- ANUNCIO 4 (STICKY / ANCLADO INFERIOR) -->
-    <div class="ad-sticky-bottom">
-        <div class="ad-sticky-placeholder">
-            [ Espacio para Banner Anclado (AdSense Anchor) ]
+    <!-- 💛 BOTÓN FLOTANTE DE APOYO (FAB) -->
+    <button class="floating-support-btn" onclick="abrirModalDonacion()" aria-label="Apoyar Proyecto">
+        💛
+    </button>
+
+    <!-- VENTANA EMERGENTE (MODAL) DE APORTES -->
+    <div id="modal-donacion" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModalDonacion()">✖</span>
+            <h3 style="color: #f59e0b; font-size: 1.4rem; margin-bottom: 0.5rem; text-align: center;">Financia el Proyecto</h3>
+            <p style="text-align: center; color: var(--text-main); font-size: 0.95rem;">
+                Mantener estas herramientas sin costo me ayuda a financiar mis estudios técnicos. ¡Tu aporte hace la diferencia!
+            </p>
+            
+            <div class="pay-card">
+                <h4 style="color: #da0081; font-size: 1.1rem; margin-bottom: 5px;">🟣 Nequi / Daviplata</h4>
+                <p style="font-size: 1.1rem; font-weight: bold; letter-spacing: 1px;">300 000 0000</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">(A nombre de: Tu Nombre)</p>
+            </div>
+
+            <div class="pay-card">
+                <h4 style="color: #059669; font-size: 1.1rem; margin-bottom: 5px;">🏦 Transferencia Bancaria</h4>
+                <p><strong>Bancolombia:</strong> Ahorros 123-456789-00</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Titular: Tu Nombre Completo</p>
+            </div>
+            
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
+                *Toma un pantallazo para copiar los datos fácilmente.*
+            </p>
         </div>
     </div>
 
     <script>
-        // --- TEMA ---
+        // --- 1. TEMA CLARO / OSCURO ---
         const themeToggleBtn = document.getElementById('theme-toggle');
         const body = document.body;
-        if (localStorage.getItem('aurora-theme') === 'dark') { body.classList.add('dark-mode'); themeToggleBtn.textContent = '☀️ Interfaz Clara'; }
+        if (localStorage.getItem('aurora-theme') === 'dark') { body.classList.add('dark-mode'); themeToggleBtn.textContent = '☀️ Claro'; }
         themeToggleBtn.addEventListener('click', () => {
             body.classList.toggle('dark-mode'); const isDark = body.classList.contains('dark-mode');
-            themeToggleBtn.textContent = isDark ? '☀️ Interfaz Clara' : '🌙 Interfaz Oscura';
+            themeToggleBtn.textContent = isDark ? '☀️ Claro' : '🌙 Oscuro';
             localStorage.setItem('aurora-theme', isDark ? 'dark' : 'light');
         });
 
-        // --- FUNCIONES DE HERRAMIENTAS ---
+        // --- 2. CONTROL DEL MODAL MÓVIL ---
+        function abrirModalDonacion() { 
+            document.getElementById('modal-donacion').style.display = 'flex'; 
+            document.body.style.overflow = 'hidden'; // Evita que el fondo haga scroll en celular
+        }
+        function cerrarModalDonacion() { 
+            document.getElementById('modal-donacion').style.display = 'none'; 
+            document.body.style.overflow = 'auto';
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-donacion');
+            if (event.target === modal) { cerrarModalDonacion(); }
+        }
 
-        // VRAM / SWAP
+        // --- 3. LÓGICA DE HERRAMIENTAS ---
+
         function calcularHW() {
             const ram = parseFloat(document.getElementById('ram-hw').value);
             if(!ram) return;
             let vram = ram <= 8 ? "1.5GB a 2GB" : "4GB";
-            let swap = ram <= 8 ? "8GB (Igual a tu RAM)" : "4GB (Con 16+ no necesitas tanta)";
-            document.getElementById('res-hw').style.display = 'block';
-            document.getElementById('res-hw').innerHTML = `🔧 <strong>Recomendación para ${ram}GB:</strong><br><br>🎮 <strong>En la BIOS (VRAM Gráficos Integrados):</strong> Asigna ${vram}. Más de esto asfixiará al OS.<br>🐧 <strong>En Linux (Partición SWAP):</strong> Crea una de ${swap} para evitar cuelgues cuando la RAM se sature.`;
+            let swap = ram <= 8 ? "8GB (Igual a tu RAM)" : "4GB";
+            const res = document.getElementById('res-hw');
+            res.style.display = 'block';
+            res.innerHTML = `<strong>Recomendación:</strong><br>🎮 BIOS (VRAM): ${vram}<br>🐧 Linux (SWAP): ${swap}`;
         }
 
-        // Dual Boot
-        function generarDualBoot() {
-            const gb = parseFloat(document.getElementById('gb-linux').value) || 300;
-            const mbExactos = gb * 1024;
-            document.getElementById('res-dualboot').style.display = 'block';
-            document.getElementById('res-dualboot').innerHTML = `<strong>Checklist de Seguridad (Windows):</strong><br>1. ⚠️ Desactiva el "Fast Startup".<br>2. ⚠️ Deshabilita "Secure Boot" en BIOS.<br>3. 💽 Reduce exactamente: <strong>${mbExactos} MB</strong> en el disco.`;
-        }
-
-        // JVM
         function generarJVM() {
             const ram = parseFloat(document.getElementById('ram-total').value);
             if (!ram) return;
             let limite = ram <= 8 ? 4 : ram - 4;
-            document.getElementById('res-jvm').style.display = 'block';
-            document.getElementById('res-jvm').innerHTML = `Para correr mods pesados estables (ej. ORDER 13 / Project Zomboid):<br><br><strong style="color: #ef4444;">-Xms${limite}G -Xmx${limite}G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions</strong>`;
-        }
-
-        // Mods Fabric
-        function recomendarMods() {
-            const tipo = document.getElementById('tipo-pc').value;
-            const res = document.getElementById('res-mods');
+            const res = document.getElementById('res-jvm');
             res.style.display = 'block';
-            if(tipo === 'bajos') {
-                res.innerHTML = `🔥 <strong>Pack Obligatorio (Laptops / 8GB RAM):</strong>\n- <strong>Sodium:</strong> Motor de renderizado.\n- <strong>Lithium:</strong> Optimiza IA del juego.\n- <strong>FerriteCore:</strong> Reduce consumo de RAM.\n- <strong>MemoryLeakFix:</strong> Limpia la RAM acumulada.`;
-            } else {
-                res.innerHTML = `🚀 <strong>Pack Gráfico (+16GB RAM):</strong>\n- <strong>Sodium + Iris:</strong> Para Shaders.\n- <strong>Indium:</strong> Compatibilidad visual.\n- <strong>Nvidium:</strong> Renderizado extremo (NVIDIA).\n- <strong>Krypton:</strong> Optimiza red multijugador.`;
-            }
+            res.innerHTML = `<strong style="color: #ef4444; word-break: break-all;">-Xms${limite}G -Xmx${limite}G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions</strong>`;
         }
 
-        // Ganchos Virales
-        function generarHooks() {
-            const tema = document.getElementById('tema-hook').value;
-            if(!tema) return;
-            document.getElementById('res-hook').style.display = 'block';
-            document.getElementById('res-hook').innerHTML = `<strong>Top 3 Ganchos (Úsalos en los primeros 3 seg):</strong>\n\n1. "El 90% de la gente está haciendo esto mal con ${tema}."\n2. "Si te interesa ${tema}, tienes que dejar de cometer este error hoy mismo."\n3. "El secreto que nadie te cuenta sobre ${tema} (y cómo solucionarlo en 1 minuto)."`;
-        }
-
-        // Ticket Anomalías
         function generarTicket() {
             const vAntes = document.getElementById('vistas-antes').value;
             const vAhora = document.getElementById('vistas-ahora').value;
             if(!vAntes || !vAhora) return;
-            document.getElementById('res-ticket').style.display = 'block';
-            document.getElementById('res-ticket').innerHTML = `<strong>Asunto:</strong> Anomalía crítica en contador de reproducciones\n\n<strong>Mensaje:</strong>\n"Hola Equipo de Soporte. Reporto una caída severa en las métricas de un video promovido. El algoritmo registró un alcance de ${Number(vAntes).toLocaleString()} visualizaciones, pero repentinamente se actualizó mostrando únicamente ${Number(vAhora).toLocaleString()} vistas.\nSolicito revisión técnica de los logs."`;
+            const res = document.getElementById('res-ticket');
+            res.style.display = 'block';
+            res.innerHTML = `<strong>Mensaje Soporte:</strong>\n"Reporto caída severa en métricas. El algoritmo registró ${Number(vAntes).toLocaleString()} vistas, pero se actualizó a ${Number(vAhora).toLocaleString()}.\nSolicito revisión técnica."`;
         }
 
-        // Promo
-        function calcularPromo() {
-            const inv = parseFloat(document.getElementById('inversion').value);
-            const vistas = parseFloat(document.getElementById('vistas-ganadas').value);
-            if(!inv || !vistas) return;
-            const cpm = (inv / vistas) * 1000;
-            document.getElementById('res-promo').style.display = 'block';
-            document.getElementById('res-promo').innerHTML = `Pagas <strong>$${cpm.toFixed(2)}</strong> por cada 1,000 visualizaciones extras.`;
-        }
-
-        // Enlaces UTM
         function generarUTM() {
             const url = document.getElementById('url-base').value.trim();
             const fuente = document.getElementById('utm-fuente').value;
             if(!url) return;
             const cleanUrl = url.endsWith('/') ? url.slice(0, -1) : url;
             const utmLink = `${cleanUrl}?utm_source=${fuente}&utm_medium=video_promocionado`;
-            document.getElementById('res-utm').style.display = 'block';
-            document.getElementById('res-utm').innerHTML = `<a href="${utmLink}" target="_blank" style="color: var(--highlight); font-weight:bold;">${utmLink}</a>`;
+            const res = document.getElementById('res-utm');
+            res.style.display = 'block';
+            res.innerHTML = `<a href="${utmLink}" target="_blank" style="color: var(--highlight); font-weight:bold;">${utmLink}</a>`;
         }
 
-        // Escalador Producción
         function escalarProduccion() {
-            const nombre = document.getElementById('insumo-nombre').value || "Material";
+            const nombre = document.getElementById('insumo-nombre').value || "Insumo";
             const base = parseFloat(document.getElementById('insumo-cant').value);
             const meta = parseFloat(document.getElementById('meta-produccion').value);
             if(!base || !meta) return;
-            const total = base * meta;
-            document.getElementById('res-escala').style.display = 'block';
-            document.getElementById('res-escala').innerHTML = `Para fabricar ${meta} unidades, necesitarás exactamente:<br><br>📦 <strong>${total.toLocaleString()} de ${nombre}.</strong>`;
+            const res = document.getElementById('res-escala');
+            res.style.display = 'block';
+            res.innerHTML = `Necesitas: <strong>${(base * meta).toLocaleString()} de ${nombre}.</strong>`;
         }
 
-        // Costos Gastronómicos
-        function calcularProyectoFisico() {
-            const insumos = parseFloat(document.getElementById('costo-ingredientes').value);
-            const empaque = parseFloat(document.getElementById('costo-empaque').value);
-            const margen = parseFloat(document.getElementById('margen-proyecto').value);
-            if(!insumos || !empaque || !margen) return;
-            const costoTotal = insumos + empaque;
-            const precioVenta = costoTotal / (1 - (margen / 100));
-            document.getElementById('res-costos').style.display = 'block';
-            document.getElementById('res-costos').innerHTML = `Costo Producción + Empaque: $${costoTotal.toFixed(2)}<br><strong>Vender al público en: $${precioVenta.toFixed(2)}</strong>`;
+        function calcularNube() {
+            const gb = parseFloat(document.getElementById('gb-nube').value);
+            if(!gb) return;
+            const res = document.getElementById('res-nube');
+            res.style.display = 'block';
+            res.innerHTML = `📁 <strong>${(gb*0.5).toFixed(0)} GB</strong> - Backups.<br>🎥 <strong>${(gb*0.3).toFixed(0)} GB</strong> - Proyectos crudos.<br>🤖 <strong>${(gb*0.2).toFixed(0)} GB</strong> - IA y Docs.`;
         }
 
-        // Landing Pages
-        function generarLanding() {
-            const nombre = document.getElementById('nombre-proyecto').value || "Mi Proyecto (Ej: Cookie Cup)";
-            const textarea = document.getElementById('codigo-html');
-            document.getElementById('res-landing').style.display = 'block';
-            textarea.value = `<!DOCTYPE html>\n<html lang="es">\n<head>\n<title>${nombre}</title>\n<style>body{font-family:sans-serif; text-align:center; padding:50px;}</style>\n</head>\n<body>\n<h1>Bienvenido a ${nombre}</h1>\n<p>Sitio en construcción.</p>\n</body>\n</html>`;
-        }
-
-        // Prácticas
         function calcularPracticas() {
             const totales = parseFloat(document.getElementById('horas-totales').value);
             const diarias = parseFloat(document.getElementById('horas-diarias').value);
             if(!totales || !diarias) return;
             const diasTotales = totales / diarias;
-            const meses = diasTotales / 20;
-            document.getElementById('res-practicas').style.display = 'block';
-            document.getElementById('res-practicas').innerHTML = `🗓️ Tu etapa práctica durará aproximadamente:<br><br><strong>${diasTotales.toFixed(0)} Días hábiles</strong> (lo que equivale a unos <strong>${meses.toFixed(1)} Meses</strong>).`;
-        }
-
-        // Notas Técnicas
-        function calcularNota() {
-            const porcentaje = parseFloat(document.getElementById('porcentaje-nota').value);
-            if(isNaN(porcentaje) || porcentaje < 0 || porcentaje > 100) return;
-            const res = document.getElementById('res-nota');
+            const res = document.getElementById('res-practicas');
             res.style.display = 'block';
-            if (porcentaje >= 70) {
-                res.innerHTML = `✅ <strong>Aprobado (A)</strong><br>Con un ${porcentaje}%, tu resultado indica que eres <em>Competente</em>.`;
-            } else {
-                res.innerHTML = `❌ <strong>No Aprobado (D)</strong><br>El sistema marca <em>Aún no competente</em>. Necesitas mínimo 70%.`;
-            }
+            res.innerHTML = `🗓️ <strong>${diasTotales.toFixed(0)} Días hábiles</strong> (Aprox. ${(diasTotales/20).toFixed(1)} Meses).`;
         }
 
-        // Petición Legal
         function generarPeticion() {
-            const nombre = document.getElementById('nombre-peticionario').value || "[TU NOMBRE]";
-            const ciudad = document.getElementById('ciudad').value || "Cali";
+            const nombre = document.getElementById('nombre-peticionario').value || "[NOMBRE]";
             const entidad = document.getElementById('entidad').value;
-            document.getElementById('res-peticion').style.display = 'block';
-            document.getElementById('res-peticion').innerHTML = `<strong>DERECHO DE PETICIÓN (Art. 23 Constitución Política)</strong>\n\n<strong>Ciudad y Fecha:</strong> ${ciudad}, [FECHA DE HOY]\n<strong>Señores:</strong> ${entidad}\n<strong>Asunto:</strong> Solicitud de Revisión Administrativa.\n\nYo, ${nombre}, identificado(a) como aparece al pie de mi firma, acudo a esta entidad administrativa para presentar una solicitud formal con el fin de obtener respuesta de fondo respecto a mi proceso en sus plataformas.`;
+            const res = document.getElementById('res-peticion');
+            res.style.display = 'block';
+            res.innerHTML = `<strong>DERECHO DE PETICIÓN</strong>\n<strong>Señores:</strong> ${entidad}\n\nYo, ${nombre}, acudo a esta entidad administrativa para presentar una solicitud formal con el fin de obtener respuesta de fondo respecto a mi proceso en sus bases de datos.`;
         }
     </script>
 </body>
